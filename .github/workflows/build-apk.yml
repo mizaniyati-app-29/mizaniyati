@@ -1,0 +1,141 @@
+name: Build Android APKش
+
+# Builds a Trusted Web Activity (TWA) APK wrapping the ميزانيتي PWA
+# (https://mizaniyati-app-29.github.io/mizaniyati/) with Bubblewrap.
+# The APK is uploaded as a workflow artifact AND attached to the
+# `apk-v1.0.0` GitHub Release, so it can be downloaded without logging in.
+#
+# Signing: every run generates a fresh throwaway keystore inside the
+# runner (no keystore is committed, no real release key exists yet).
+# The APK installs fine, but a later build is signed with a different key,
+# so updating means uninstalling the old APK first. For a stable
+# Play-Store key, generate one keystore and store it as a repo secret.
+
+on:
+  # Manual trigger only for now: the approved new icon PNGs are not in the
+  # repo yet (the GitHub connector cannot push binary files), so an
+  # automatic build on push would bake in the OLD icon. Once the new
+  # icon-*.png files are uploaded to the repo root, run this workflow
+  # from the Actions tab (or re-add a push trigger here).
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build TWA APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required SDK components
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;34.0.0" "build-tools;35.0.0"
+
+      - name: Point Bubblewrap at the JDK/Android SDK non-interactively
+        run: |
+          # Bubblewrap's own JDK auto-download is broken (it fetches a source
+          # archive instead of a binary) and its prompts hang in CI, so
+          # pre-seed its config file to skip them entirely.
+          mkdir -p ~/.bubblewrap
+          echo "{\"jdkPath\":\"${JAVA_HOME}\",\"androidSdkPath\":\"${ANDROID_HOME}\"}" > ~/.bubblewrap/config.json
+          # Bubblewrap's SDK path validator only accepts a tools/ or bin/
+          # directory directly under the SDK root.
+          ln -sf "${ANDROID_HOME}/cmdline-tools/latest/bin" "${ANDROID_HOME}/bin"
+
+      - name: Generate throwaway signing keystore
+        run: |
+          KEYSTORE_PASS="$(openssl rand -hex 12)"
+          echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$KEYSTORE_PASS" >> "$GITHUB_ENV"
+          echo "BUBBLEWRAP_KEY_PASSWORD=$KEYSTORE_PASS" >> "$GITHUB_ENV"
+          keytool -genkeypair -v -keystore android/android.keystore -alias android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$KEYSTORE_PASS" -keypass "$KEYSTORE_PASS" \
+            -dname "CN=Mizaniyati, OU=Mizaniyati, O=Mizaniyati, L=Cairo, C=EG"
+
+      - name: Generate Android project from twa-manifest.json
+        working-directory: android
+        run: npx --yes @bubblewrap/cli@1.24.1 update --skipVersionUpgrade
+
+      - name: Patch deprecated jcenter repository (if present)
+        working-directory: android
+        run: |
+          # jcenter() is sunset; the same artifacts resolve from Maven Central.
+          sed -i 's/jcenter()/mavenCentral()/g' build.gradle app/build.gradle 2>/dev/null || true
+          grep -rn "jcenter" build.gradle app/build.gradle || echo "no jcenter references left"
+
+      - name: Build signed APK
+        working-directory: android
+        run: |
+          # Passwords come from the environment (set above), so Bubblewrap
+          # does not prompt. The 'y' answers the project-update confirm.
+          printf 'y\n' | npx --yes @bubblewrap/cli@1.24.1 build --skipPwaValidation
+
+      - name: Clean up keystore
+        if: always()
+        working-directory: android
+        run: rm -f android.keystore
+
+      - name: Collect APK
+        id: apk
+        run: |
+          APK="$(find android -name 'app-release-signed.apk' | head -n 1)"
+          if [ -z "$APK" ]; then
+            echo "ERROR: signed APK not found. Files under android/:"
+            find android -name '*.apk' -o -name '*.aab' | head -20
+            exit 1
+          fi
+          cp "$APK" mizaniyati-v1.0.0.apk
+          echo "size_bytes=$(stat -c%s mizaniyati-v1.0.0.apk)" >> "$GITHUB_OUTPUT"
+          echo "Built: $APK ($(stat -c%s mizaniyati-v1.0.0.apk) bytes)"
+          ls -la mizaniyati-v1.0.0.apk
+
+      - name: Upload APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mizaniyati-apk
+          path: mizaniyati-v1.0.0.apk
+          retention-days: 90
+
+      - name: Attach APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v1.0.0
+          name: "ميزانيتي v1.0.0 (APK)"
+          body: |
+            تطبيق ميزانيتي للأندرويد (ملف APK للتثبيت المباشر).
+            يفتح نسخة الويب https://mizaniyati-app-29.github.io/mizaniyati/ داخل التطبيق.
+
+            التثبيت: حمّل ملف mizaniyati-v1.0.0.apk على موبايلك وافتحه، واسمح بالتثبيت من مصادر غير معروفة إذا طلب منك.
+            ملاحظة: هذا الإصدار موقّع بمفتاح مؤقت مولّد أثناء البناء، وليس مفتاح نشر رسمي؛ عند تحديثه بإصدار أحدث قد تحتاج لإلغاء تثبيت النسخة القديمة أولاً.
+          files: mizaniyati-v1.0.0.apk
+          make_latest: true
+
+      - name: Summary
+        run: |
+          {
+            echo "### ميزانيتي APK — build finished"
+            echo ""
+            echo "APK: \`mizaniyati-v1.0.0.apk\` (${{ steps.apk.outputs.size_bytes }} bytes)"
+            echo ""
+            echo "Download it from the **apk-v1.0.0** release on this repository, or from the \`mizaniyati-apk\` artifact on this run."
+          } >> "$GITHUB_STEP_SUMMARY"
