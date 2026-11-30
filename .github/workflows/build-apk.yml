@@ -3,7 +3,7 @@ name: Build Android APK
 # Builds a Trusted Web Activity (TWA) APK wrapping the ميزانيتي PWA
 # (https://mizaniyati-app-29.github.io/mizaniyati/) with Bubblewrap.
 # The APK is uploaded as a workflow artifact AND attached to the
-# `apk-v1.0.0` GitHub Release, so it can be downloaded without logging in.
+# `apk-v2.0.0` GitHub Release, so it can be downloaded without logging in.
 #
 # Signing: every run generates a fresh throwaway keystore inside the
 # runner (no keystore is committed, no real release key exists yet).
@@ -111,30 +111,30 @@ jobs:
             find android -name '*.apk' -o -name '*.aab' | head -20
             exit 1
           fi
-          cp "$APK" mizaniyati-v1.0.0.apk
-          echo "size_bytes=$(stat -c%s mizaniyati-v1.0.0.apk)" >> "$GITHUB_OUTPUT"
-          echo "Built: $APK ($(stat -c%s mizaniyati-v1.0.0.apk) bytes)"
-          ls -la mizaniyati-v1.0.0.apk
+          cp "$APK" mizaniyati-v2.0.0.apk
+          echo "size_bytes=$(stat -c%s mizaniyati-v2.0.0.apk)" >> "$GITHUB_OUTPUT"
+          echo "Built: $APK ($(stat -c%s mizaniyati-v2.0.0.apk) bytes)"
+          ls -la mizaniyati-v2.0.0.apk
 
       - name: Upload APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: mizaniyati-apk
-          path: mizaniyati-v1.0.0.apk
+          path: mizaniyati-v2.0.0.apk
           retention-days: 90
 
       - name: Attach APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-v1.0.0
-          name: "ميزانيتي v1.0.0 (APK)"
+          tag_name: apk-v2.0.0
+          name: "ميزانيتي v2.0.0 (APK)"
           body: |
             تطبيق ميزانيتي للأندرويد (ملف APK للتثبيت المباشر).
             يفتح نسخة الويب https://mizaniyati-app-29.github.io/mizaniyati/ داخل التطبيق.
 
-            التثبيت: حمّل ملف mizaniyati-v1.0.0.apk على موبايلك وافتحه، واسمح بالتثبيت من مصادر غير معروفة إذا طلب منك.
+            التثبيت: حمّل ملف mizaniyati-v2.0.0.apk على موبايلك وافتحه، واسمح بالتثبيت من مصادر غير معروفة إذا طلب منك.
             ملاحظة: هذا الإصدار موقّع بمفتاح مؤقت مولّد أثناء البناء، وليس مفتاح نشر رسمي؛ عند تحديثه بإصدار أحدث قد تحتاج لإلغاء تثبيت النسخة القديمة أولاً.
-          files: mizaniyati-v1.0.0.apk
+          files: mizaniyati-v2.0.0.apk
           make_latest: true
 
       - name: Summary
@@ -142,7 +142,7 @@ jobs:
           {
             echo "### ميزانيتي APK — build finished"
             echo ""
-            echo "APK: \`mizaniyati-v1.0.0.apk\` (${{ steps.apk.outputs.size_bytes }} bytes)"
+            echo "APK: \`mizaniyati-v2.0.0.apk\` (${{ steps.apk.outputs.size_bytes }} bytes)"
             echo ""
-            echo "Download it from the **apk-v1.0.0** release on this repository, or from the \`mizaniyati-apk\` artifact on this run."
+            echo "Download it from the **apk-v2.0.0** release on this repository, or from the \`mizaniyati-apk\` artifact on this run."
           } >> "$GITHUB_STEP_SUMMARY"
