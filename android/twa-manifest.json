@@ -4,13 +4,13 @@
   "name": "ميزانيتي",
   "launcherName": "ميزانيتي",
   "display": "standalone",
-  "themeColor": "#050505",
-  "themeColorDark": "#000000",
+  "themeColor": "#041E2E",
+  "themeColorDark": "#041E2E",
   "navigationColor": "#000000",
   "navigationColorDark": "#000000",
   "navigationDividerColor": "#000000",
   "navigationDividerColorDark": "#000000",
-  "backgroundColor": "#050505",
+  "backgroundColor": "#041E2E",
   "enableNotifications": true,
   "startUrl": "/mizaniyati/",
   "iconUrl": "https://mizaniyati-app-29.github.io/mizaniyati/icon-512.png",
@@ -20,8 +20,8 @@
     "path": "./android.keystore",
     "alias": "android"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "3.0.0",
+  "appVersionCode": 3,
   "shortcuts": [],
   "generatorApp": "unknown",
   "webManifestUrl": "https://mizaniyati-app-29.github.io/mizaniyati/manifest.webmanifest",
@@ -43,5 +43,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "1.0.0"
+  "appVersion": "3.0.0"
 }
