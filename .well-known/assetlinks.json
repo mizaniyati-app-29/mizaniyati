@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mizaniyati_app_29.twa",
+      "sha256_cert_fingerprints": ["2F:5D:B5:77:B0:A0:D8:E0:58:18:52:45:DF:A4:91:AC:BF:B0:24:41:FD:D5:33:37:74:5A:9D:5C:DC:E9:62:4E"]
+    }
+  }
+]
