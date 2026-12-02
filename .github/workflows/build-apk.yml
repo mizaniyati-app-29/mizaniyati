@@ -3,13 +3,14 @@ name: Build Android APK
 # Builds a Trusted Web Activity (TWA) APK wrapping the ميزانيتي PWA
 # (https://mizaniyati-app-29.github.io/mizaniyati/) with Bubblewrap.
 # The APK is uploaded as a workflow artifact AND attached to the
-# `apk-v2.0.0` GitHub Release, so it can be downloaded without logging in.
+# `apk-v3.0.0` GitHub Release, so it can be downloaded without logging in.
 #
-# Signing: every run generates a fresh throwaway keystore inside the
-# runner (no keystore is committed, no real release key exists yet).
-# The APK installs fine, but a later build is signed with a different key,
-# so updating means uninstalling the old APK first. For a stable
-# Play-Store key, generate one keystore and store it as a repo secret.
+# Signing: the release keystore is stored as a base64 repo secret
+# (ANDROID_KEYSTORE_BASE64, with KEYSTORE_PASSWORD / KEY_PASSWORD),
+# so every build signs with the same key. Updates install over the
+# old version, and assetlinks.json can verify the app (no URL bar).
+# NOTE: v2 was signed with a throwaway key, so v2 must be uninstalled
+# before installing v3; from v3 on, updates work normally.
 
 on:
   # Manual trigger only for now; run it from the Actions tab.
@@ -69,15 +70,14 @@ jobs:
           # directory directly under the SDK root.
           ln -sf "${ANDROID_HOME}/cmdline-tools/latest/bin" "${ANDROID_HOME}/bin"
 
-      - name: Generate throwaway signing keystore
+      - name: Restore stable signing keystore
         run: |
-          KEYSTORE_PASS="$(openssl rand -hex 12)"
-          echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$KEYSTORE_PASS" >> "$GITHUB_ENV"
-          echo "BUBBLEWRAP_KEY_PASSWORD=$KEYSTORE_PASS" >> "$GITHUB_ENV"
-          keytool -genkeypair -v -keystore android/android.keystore -alias android \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass "$KEYSTORE_PASS" -keypass "$KEYSTORE_PASS" \
-            -dname "CN=Mizaniyati, OU=Mizaniyati, O=Mizaniyati, L=Cairo, C=EG"
+          # The release keystore lives as a base64 GitHub secret
+          # (ANDROID_KEYSTORE_BASE64) so every build signs with the same key.
+          # That keeps app updates working and lets assetlinks.json verify the app.
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/android.keystore
+          echo "BUBBLEWRAP_KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "BUBBLEWRAP_KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}" >> "$GITHUB_ENV"
 
       - name: Generate Android project from twa-manifest.json
         working-directory: android
@@ -111,30 +111,30 @@ jobs:
             find android -name '*.apk' -o -name '*.aab' | head -20
             exit 1
           fi
-          cp "$APK" mizaniyati-v2.0.0.apk
-          echo "size_bytes=$(stat -c%s mizaniyati-v2.0.0.apk)" >> "$GITHUB_OUTPUT"
-          echo "Built: $APK ($(stat -c%s mizaniyati-v2.0.0.apk) bytes)"
-          ls -la mizaniyati-v2.0.0.apk
+          cp "$APK" mizaniyati-v3.0.0.apk
+          echo "size_bytes=$(stat -c%s mizaniyati-v3.0.0.apk)" >> "$GITHUB_OUTPUT"
+          echo "Built: $APK ($(stat -c%s mizaniyati-v3.0.0.apk) bytes)"
+          ls -la mizaniyati-v3.0.0.apk
 
       - name: Upload APK as workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: mizaniyati-apk
-          path: mizaniyati-v2.0.0.apk
+          path: mizaniyati-v3.0.0.apk
           retention-days: 90
 
       - name: Attach APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-v2.0.0
-          name: "ميزانيتي v2.0.0 (APK)"
+          tag_name: apk-v3.0.0
+          name: "ميزانيتي v3.0.0 (APK)"
           body: |
             تطبيق ميزانيتي للأندرويد (ملف APK للتثبيت المباشر).
             يفتح نسخة الويب https://mizaniyati-app-29.github.io/mizaniyati/ داخل التطبيق.
 
-            التثبيت: حمّل ملف mizaniyati-v2.0.0.apk على موبايلك وافتحه، واسمح بالتثبيت من مصادر غير معروفة إذا طلب منك.
+            التثبيت: حمّل ملف mizaniyati-v3.0.0.apk على موبايلك وافتحه، واسمح بالتثبيت من مصادر غير معروفة إذا طلب منك.
             ملاحظة: هذا الإصدار موقّع بمفتاح مؤقت مولّد أثناء البناء، وليس مفتاح نشر رسمي؛ عند تحديثه بإصدار أحدث قد تحتاج لإلغاء تثبيت النسخة القديمة أولاً.
-          files: mizaniyati-v2.0.0.apk
+          files: mizaniyati-v3.0.0.apk
           make_latest: true
 
       - name: Summary
@@ -142,7 +142,7 @@ jobs:
           {
             echo "### ميزانيتي APK — build finished"
             echo ""
-            echo "APK: \`mizaniyati-v2.0.0.apk\` (${{ steps.apk.outputs.size_bytes }} bytes)"
+            echo "APK: \`mizaniyati-v3.0.0.apk\` (${{ steps.apk.outputs.size_bytes }} bytes)"
             echo ""
-            echo "Download it from the **apk-v2.0.0** release on this repository, or from the \`mizaniyati-apk\` artifact on this run."
+            echo "Download it from the **apk-v3.0.0** release on this repository, or from the \`mizaniyati-apk\` artifact on this run."
           } >> "$GITHUB_STEP_SUMMARY"
