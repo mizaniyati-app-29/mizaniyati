@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ميزانيتي - أعماق المحيط</title>
 <meta name="theme-color" content="#041E2E">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#041E2E;--ink:#FFFFFF;--body:#D6ECF5;--mut:#8FB8CC;--aqua:#22D3EE;--teal:#2DD4BF;--green:#34D399;--blue:#0EA5E9;--rose:#FB7185;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.09);--lineA:rgba(34,211,238,.28)}
 *{box-sizing:border-box}
@@ -599,5 +600,6 @@ $('wipeBtn').onclick = () => {
 
 render();
 </script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 </body>
 </html>
