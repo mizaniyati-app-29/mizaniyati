@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ميزانيتي - أعماق المحيط</title>
+<title>ميزانيتي</title>
 <meta name="theme-color" content="#041E2E">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -165,6 +165,126 @@ nav button.add svg{width:28px;height:28px;margin:0 auto}
 .icard .sub{font-size:12px;color:var(--mut);margin-top:2px}
 .icard b.good{color:var(--green)}
 .icard b.bad{color:var(--rose)}
+
+/* ===== switchable home layouts ===== */
+.pos{color:var(--green)} .neg{color:var(--rose)} .acc{color:var(--aqua)} .warn{color:var(--amber)}
+.lay-hr{height:1px;background:var(--line);margin:20px 0 4px}
+.lay-panel{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:18px}
+.lay-more{display:block;margin:6px auto 0;color:var(--aqua);font-size:13px;background:none;border:0;font:inherit;cursor:pointer}
+.wbars{display:flex;gap:4px}
+.wbars .col{flex:1;text-align:center}
+.wbars .track{height:72px;display:flex;align-items:flex-end;justify-content:center}
+.wbars .barcol{width:14px;border-radius:7px;background:linear-gradient(180deg,var(--aqua),var(--teal));min-height:4px}
+.wbars .dl{font-size:9px;color:var(--mut);margin-top:5px}
+/* 1 wallet */
+.lay-wallet{border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--ring3),var(--ring2) 55%,var(--ring1));box-shadow:0 14px 32px var(--glowSoft);color:#fff}
+.lay-wallet-top{display:flex;justify-content:space-between;font-size:12px;opacity:.92}
+.lay-wallet-lbl{font-size:12px;opacity:.85;margin-top:18px}
+.lay-wallet-bal{font-size:38px;font-weight:800;line-height:1.15}
+.lay-wallet-bal span{font-size:15px}
+.lay-wallet-row{display:flex;gap:20px;font-size:13px;margin-top:12px}
+/* 2 giant */
+.lay-giant-top{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.lay-giant-lbl{margin-top:30px;color:var(--mut);font-size:13px}
+.lay-giant-bal{color:var(--ink);font-size:66px;font-weight:800;line-height:1.05;letter-spacing:-1px}
+.lay-giant-bal span{font-size:20px;color:var(--aqua)}
+.lay-giant-row{display:flex;gap:22px;margin-top:14px;font-size:13px;color:var(--mut)}
+/* 3 gauge */
+.lay-gauge{text-align:center;position:relative;margin-top:10px}
+.lay-gauge svg{width:250px;max-width:100%}
+.lay-gauge-in{position:absolute;left:0;right:0;top:64px}
+.lay-gauge-in span{display:block;color:var(--mut);font-size:12px}
+.lay-gauge-in b{color:var(--ink);font-size:38px}
+.lay-gauge-row{display:flex;justify-content:space-between;padding:0 8px;font-size:12px;margin-top:2px}
+/* 4 tiles */
+.lay-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.lay-tile{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px}
+.lay-tile.wide{grid-column:span 2}
+.lay-tile small{display:block;font-size:11px;color:var(--mut)}
+.lay-tile b{display:block;font-size:24px;color:var(--ink);margin-top:4px}
+.lay-tile span{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+/* 5 wave hero */
+.lay-hero{margin:6px -18px 0;padding:22px 18px 0;background:linear-gradient(160deg,var(--ring3),var(--ring2) 60%,var(--ring1));border-radius:0 0 28px 28px;overflow:hidden}
+.lay-hero-in{text-align:center;color:#fff}
+.lay-hero-in>span{font-size:12px;opacity:.9}
+.lay-hero-in>b{display:block;font-size:44px;font-weight:800;line-height:1.15}
+.lay-hero-row{display:flex;justify-content:center;gap:20px;font-size:13px;margin-top:6px}
+.lay-hero svg{display:block;width:calc(100% + 36px);margin:12px -18px 0}
+/* 6 donut */
+.lay-donut-row{display:flex;gap:18px;align-items:center;margin-top:14px}
+.lay-donut{position:relative;width:140px;height:140px;border-radius:50%;flex:none;display:grid;place-items:center}
+.lay-donut-in{width:102px;height:102px;border-radius:50%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lay-donut-in span{font-size:10px;color:var(--mut)}
+.lay-donut-in b{color:var(--ink);font-size:22px}
+.lay-donut-stats{flex:1;display:grid;gap:12px}
+.lay-donut-stats small{display:block;font-size:11px;color:var(--mut)}
+.lay-donut-stats b{color:var(--ink);font-size:19px}
+.lay-catbar{margin-bottom:12px}
+.lay-catbar-top{display:flex;justify-content:space-between;font-size:12px;color:var(--ink);margin-bottom:5px}
+/* 7 timeline */
+.lay-tl-head{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.lay-tl-head small{display:block;font-size:11px;color:var(--mut)}
+.lay-tl-head b{color:var(--ink);font-size:30px}
+.lay-tl-side{display:grid;gap:3px;font-size:12px;text-align:left}
+.lay-tl-day{color:var(--ink);font-weight:700;font-size:14px;margin:14px 0 10px}
+.lay-tl-item{display:flex;gap:12px}
+.lay-tl-rail{display:flex;flex-direction:column;align-items:center}
+.lay-tl-ic{width:38px;height:38px;border-radius:50%;background:var(--tealSoft);display:grid;place-items:center;flex:none}
+.lay-tl-ic svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lay-tl-line{width:2px;flex:1;background:var(--line);margin:4px 0}
+.lay-tl-body{flex:1;padding-bottom:18px;min-width:0}
+.lay-tl-top{display:flex;justify-content:space-between;gap:10px}
+.lay-tl-top b{color:var(--ink);font-size:14px}
+.lay-tl-body small{color:var(--mut);font-size:11px}
+/* 8 glass */
+.lay-glass-wrap{position:relative;margin-top:8px}
+.lay-blob{position:absolute;width:200px;height:200px;border-radius:50%;opacity:.5;pointer-events:none}
+.lay-blob.b1{background:radial-gradient(circle,var(--ring1),transparent 70%);top:-60px;left:-70px}
+.lay-blob.b2{background:radial-gradient(circle,var(--ring3),transparent 70%);top:130px;right:-80px}
+.lay-glass{position:relative;background:var(--glass2);border:1px solid var(--lineA);border-radius:24px;padding:20px;margin-bottom:14px}
+.lay-glass.soft{background:var(--glass)}
+.lay-glass-lbl{color:var(--mut);font-size:12px}
+.lay-glass-bal{display:block;color:var(--ink);font-size:42px;font-weight:800}
+.lay-glass-row{display:flex;gap:10px;margin-top:14px}
+.lay-glass-row>span{flex:1;background:var(--glass);border-radius:14px;padding:10px;font-size:12px;color:var(--mut)}
+.lay-glass-row b{font-size:16px;color:var(--ink)}
+/* 9 bars */
+.lay-bars-head{margin-top:14px}
+.lay-bars-head>span{color:var(--mut);font-size:12px}
+.lay-bars-head>b{display:block;color:var(--ink);font-size:42px;font-weight:800}
+.lay-bars-row{display:flex;gap:18px;font-size:12px;margin-top:4px}
+/* 10 double ring */
+.lay-dr-wrap{display:flex;justify-content:center;margin-top:16px}
+.lay-dr{border-radius:50%;display:grid;place-items:center}
+.lay-dr.outer{width:202px;height:202px;box-shadow:0 0 36px var(--glowSoft)}
+.lay-dr.mid{width:170px;height:170px;background:var(--bg)}
+.lay-dr.inner{width:146px;height:146px}
+.lay-dr.center{width:116px;height:116px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lay-dr.center span{font-size:10px;color:var(--mut)}
+.lay-dr.center b{color:var(--ink);font-size:25px}
+.lay-dr-legend{display:flex;justify-content:center;gap:22px;margin-top:16px;font-size:12px}
+/* 11 progress */
+.lay-prog-head{margin-top:16px}
+.lay-prog-head>span{color:var(--mut);font-size:12px}
+.lay-prog-head>b{display:block;color:var(--ink);font-size:46px;font-weight:800}
+.lay-prog-top{display:flex;justify-content:space-between;font-size:13px;color:var(--ink)}
+.lay-prog-top b{color:var(--aqua)}
+.lay-prog-bar{height:14px;border-radius:8px;background:var(--track);margin-top:10px;overflow:hidden}
+.lay-prog-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--amber),var(--aqua),var(--rose))}
+.lay-prog-sub{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:8px}
+/* 12 stacked */
+.lay-stack{position:relative;margin-top:24px;height:190px}
+.lay-stack-back{position:absolute;left:10px;right:10px;top:28px;height:124px;border-radius:22px;background:linear-gradient(135deg,var(--ring3),var(--ring2));transform:rotate(-3deg);opacity:.55}
+.lay-stack-back.b2{left:5px;right:5px;top:14px;transform:rotate(2deg);opacity:.75}
+.lay-stack-front{position:absolute;left:0;right:0;top:0;height:156px;border-radius:22px;background:linear-gradient(135deg,var(--ring2),var(--ring1));padding:20px;box-shadow:0 16px 34px var(--glowSoft);color:#fff}
+.lay-stack-front>span{font-size:12px;opacity:.9}
+.lay-stack-front>b{display:block;font-size:40px;font-weight:800;margin-top:4px}
+.lay-stack-row{display:flex;gap:18px;font-size:13px;margin-top:12px}
+/* layout picker */
+.layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.layout-sw{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 6px;color:var(--body);font:inherit;font-size:12px;cursor:pointer;display:grid;gap:7px;justify-items:center}
+.layout-sw .lay-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ring1),var(--aqua));color:var(--onAccent);font-weight:800;font-size:14px;display:grid;place-items:center}
+.layout-sw.on{border-color:var(--aqua);box-shadow:0 0 0 1px var(--aqua),0 0 16px var(--glowSoft)}
 </style>
 </head>
 <body>
@@ -173,28 +293,7 @@ nav button.add svg{width:28px;height:28px;margin:0 auto}
 </header>
 <main>
  <section id="view-home">
-  <div class="ring-wrap"><div class="ring" id="ring"><svg viewBox="0 0 232 232"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ring1)"/><stop offset=".55" style="stop-color:var(--ring2)"/><stop offset="1" style="stop-color:var(--ring3)"/></linearGradient></defs><circle cx="116" cy="116" r="102" fill="none" style="stroke:var(--track)" stroke-width="14"/><circle id="ringArc" cx="116" cy="116" r="102" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="641" stroke-dashoffset="200"/></svg><div class="ring-in"><span class="lbl">الرصيد الحالي</span><span class="num" id="heroBal">0</span><span class="mon" id="heroMonth"></span></div></div></div>
-  <div class="pills">
-   <div class="pill"><span class="lab"><span class="dot"></span>الدخل</span><b id="heroInc">0</b></div>
-   <div class="pill"><span class="lab"><span class="dot exp"></span>المصروفات</span><b id="heroExp">0</b></div>
-  </div>
- </section>
-
- <section id="view-home2">
-  <div class="sec-head"><h2 class="sec">مصروفات الأسبوع</h2><span class="total" id="weekTotal"></span></div>
-  <div id="weekChart"></div>
-  <div class="wave-days"><span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span></div>
- </section>
-
- <section id="view-home4">
-  <div class="sec-head"><h2 class="sec">نبض الشهر</h2></div>
-  <div class="insights" id="insightsGrid"></div>
- </section>
-
- <section id="view-home3">
-  <div class="sec-head"><h2 class="sec">أحدث المعاملات</h2><button class="link" id="viewAll">عرض الكل</button></div>
-  <div id="latestList"></div>
-  <div id="goalHint"></div>
+  <div id="homeWrap"></div>
  </section>
 
  <section id="view-goal" class="hide">
@@ -237,7 +336,11 @@ nav button.add svg{width:28px;height:28px;margin:0 auto}
    <div class="addrow hide" id="incAddRow"><input id="newIncCat" placeholder="اسم البند الجديد"><button class="btn mini" id="addIncCat">إضافة</button></div>
   </div>
   <div class="set-sec">
-   <div class="set-head"><h2 class="sec">التصميم</h2><span class="link" id="themeName"></span></div>
+   <div class="set-head"><h2 class="sec">شكل الواجهة</h2><span class="link" id="layoutName"></span></div>
+   <div class="layouts" id="layoutsGrid"></div>
+  </div>
+  <div class="set-sec">
+   <div class="set-head"><h2 class="sec">الألوان</h2><span class="link" id="themeName"></span></div>
    <div class="themes" id="themesGrid"></div>
   </div>
   <div class="set-sec">
@@ -282,38 +385,38 @@ nav button.add svg{width:28px;height:28px;margin:0 auto}
  <button data-view="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>حسابي</button>
 </div></nav>
 <script>
-/* ميزانيتي - 20 ثيم قابلة للتبديل (الافتراضي: أعماق المحيط، التصميم 7) */
+/* ميزانيتي - 12 شكل واجهة + 20 لون غامق، الكل قابل للتبديل من حسابي */
 const KEY = 'miz_ocean_v2';
 let AQUA, TEAL, GREEN, BLUE, ROSE, MUT;
 const PALETTE = ['#22D3EE','#2DD4BF','#34D399','#38BDF8','#5EEAD4','#67E8F9','#F59E0B','#FB7185','#A78BFA','#94A3B8','#84CC16','#F97316'];
 
 const THEME_KEY = 'miz_theme';
 const THEMES = [
- {id:'neon', name:'نيون طوكيو', dark:true, bg:'#06030E', bg2:'#150A33', bg3:'#06030E', ink:'#F2F7FF', body:'#C7D2F5', mut:'#8B7FD8', aqua:'#22D3EE', teal:'#F471D8', green:'#34D399', blue:'#8B5CF6', rose:'#FB7185', rose2:'#F43F5E', nav:'#0A0618', sheet:'#0D0722', input:'#160B3A', toast:'#1A0F40', ring1:'#22D3EE', ring2:'#8B5CF6', ring3:'#F471D8', onAccent:'#06030E', amber:'#FCD34D'},
- {id:'gold', name:'الذهب الملكي', dark:true, bg:'#0C0A07', bg2:'#241A08', bg3:'#0C0A07', ink:'#F3EBD7', body:'#D8C9A3', mut:'#A89877', aqua:'#D8B45A', teal:'#F1D98A', green:'#7FB069', blue:'#C9A227', rose:'#E07856', rose2:'#C25E3F', nav:'#141009', sheet:'#171204', input:'#221A0C', toast:'#241B0A', ring1:'#F1D98A', ring2:'#D8B45A', ring3:'#B98A1E', onAccent:'#0C0A07', amber:'#FCD34D'},
- {id:'charcoal', name:'فحم مطفي', dark:true, bg:'#0B0B0D', bg2:'#17171A', bg3:'#0B0B0D', ink:'#F5F5F4', body:'#D4D4D4', mut:'#8A8A8A', aqua:'#E5E7EB', teal:'#9CA3AF', green:'#4ADE80', blue:'#60A5FA', rose:'#F87171', rose2:'#DC2626', nav:'#0B0B0D', sheet:'#141416', input:'#1C1C1F', toast:'#1F1F22', ring1:'#E5E7EB', ring2:'#9CA3AF', ring3:'#4B5563', onAccent:'#0B0B0D', amber:'#FCD34D'},
- {id:'cosmic', name:'بنفسجي كوني', dark:true, bg:'#150829', bg2:'#2A1150', bg3:'#150829', ink:'#F3E8FF', body:'#D8B4FE', mut:'#A78BFA', aqua:'#A78BFA', teal:'#E879F9', green:'#34D399', blue:'#818CF8', rose:'#F472B6', rose2:'#DB2777', nav:'#150829', sheet:'#1E0B38', input:'#2A1150', toast:'#221040', ring1:'#A78BFA', ring2:'#E879F9', ring3:'#818CF8', onAccent:'#150829', amber:'#FCD34D'},
- {id:'forest', name:'زمرد الغابة', dark:true, bg:'#093325', bg2:'#0E4A33', bg3:'#062A1D', ink:'#F4EEDC', body:'#D6E8CF', mut:'#8FB89A', aqua:'#C6E265', teal:'#2DD4BF', green:'#C6E265', blue:'#38BDF8', rose:'#E07856', rose2:'#C25E3F', nav:'#072A1E', sheet:'#0A3A29', input:'#0E4A33', toast:'#0C3D2B', ring1:'#C6E265', ring2:'#2DD4BF', ring3:'#0EA5E9', onAccent:'#062A1D', amber:'#FCD34D'},
- {id:'emerald', name:'زمرد نيون', dark:true, bg:'#02120B', bg2:'#06301A', bg3:'#02120B', ink:'#ECFDF5', body:'#A7F3D0', mut:'#6EE7B7', aqua:'#10B981', teal:'#34D399', green:'#10B981', blue:'#22D3EE', rose:'#FB7185', rose2:'#E11D48', nav:'#02120B', sheet:'#041F12', input:'#06301A', toast:'#052E18', ring1:'#34D399', ring2:'#10B981', ring3:'#059669', onAccent:'#02120B', amber:'#FCD34D'},
- {id:'ocean', name:'أعماق المحيط', dark:true, bg:'#041E2E', bg2:'#06344A', bg3:'#041E2E', ink:'#FFFFFF', body:'#D6ECF5', mut:'#8FB8CC', aqua:'#22D3EE', teal:'#2DD4BF', green:'#34D399', blue:'#0EA5E9', rose:'#FB7185', rose2:'#F43F5E', nav:'#041E2E', sheet:'#0A2A3F', input:'#06344A', toast:'#0D3350', ring1:'#34D399', ring2:'#22D3EE', ring3:'#0EA5E9', onAccent:'#041E2E', amber:'#FCD34D'},
- {id:'crimson', name:'قرمزي ليلي', dark:true, bg:'#160409', bg2:'#2E0A14', bg3:'#160409', ink:'#FFF1F2', body:'#FECDD3', mut:'#FDA4AF', aqua:'#E11D48', teal:'#FB7185', green:'#34D399', blue:'#8B5CF6', rose:'#E11D48', rose2:'#9F1239', nav:'#160409', sheet:'#22060E', input:'#2E0A14', toast:'#2A0A12', ring1:'#FB7185', ring2:'#E11D48', ring3:'#9F1239', onAccent:'#160409', amber:'#FCD34D'},
- {id:'nightice', name:'جليد ليلي', dark:true, bg:'#050D1A', bg2:'#0A1E3C', bg3:'#050D1A', ink:'#EFF6FF', body:'#BFDBFE', mut:'#7DD3FC', aqua:'#38BDF8', teal:'#7DD3FC', green:'#34D399', blue:'#60A5FA', rose:'#FB7185', rose2:'#E11D48', nav:'#050D1A', sheet:'#081426', input:'#0A1E3C', toast:'#0A1B33', ring1:'#7DD3FC', ring2:'#38BDF8', ring3:'#2563EB', onAccent:'#050D1A', amber:'#FCD34D'},
- {id:'copper', name:'نحاس وفحم', dark:true, bg:'#171412', bg2:'#2A211A', bg3:'#171412', ink:'#F5F0E8', body:'#D8C9B8', mut:'#A89880', aqua:'#C47A3A', teal:'#E7C9A9', green:'#8FBF6B', blue:'#6B8CAE', rose:'#E07856', rose2:'#C25E3F', nav:'#1C1917', sheet:'#211C18', input:'#2A211A', toast:'#241D18', ring1:'#E7C9A9', ring2:'#C47A3A', ring3:'#8A5A2B', onAccent:'#171412', amber:'#FCD34D'},
- {id:'lemon', name:'صاعقة الليمون', dark:true, bg:'#101010', bg2:'#1E1E1E', bg3:'#101010', ink:'#FFFFFF', body:'#D4D4D4', mut:'#8C8C8C', aqua:'#D9FF2E', teal:'#A3E635', green:'#D9FF2E', blue:'#38BDF8', rose:'#FB7185', rose2:'#F43F5E', nav:'#101010', sheet:'#181818', input:'#262626', toast:'#1E1E1E', ring1:'#D9FF2E', ring2:'#A3E635', ring3:'#22C55E', onAccent:'#101010', amber:'#FCD34D'},
- {id:'sapphire', name:'ياقوت أزرق', dark:true, bg:'#0A2472', bg2:'#0D2F8F', bg3:'#061743', ink:'#EAF0FF', body:'#C7D6F5', mut:'#8FA8E8', aqua:'#4D7CFE', teal:'#38BDF8', green:'#34D399', blue:'#4D7CFE', rose:'#FB7185', rose2:'#F43F5E', nav:'#081A52', sheet:'#0A2472', input:'#0D2F8F', toast:'#0A1E5C', ring1:'#4D7CFE', ring2:'#38BDF8', ring3:'#FFD23F', onAccent:'#061743', amber:'#FCD34D'},
- {id:'inferno', name:'نار الجحيم', dark:true, bg:'#140806', bg2:'#2B1206', bg3:'#140806', ink:'#FFF7ED', body:'#FED7AA', mut:'#FB923C', aqua:'#F97316', teal:'#FBBF24', green:'#4ADE80', blue:'#F97316', rose:'#EF4444', rose2:'#B91C1C', nav:'#140806', sheet:'#1F0C08', input:'#2B1206', toast:'#261008', ring1:'#FBBF24', ring2:'#F97316', ring3:'#DC2626', onAccent:'#140806', amber:'#FCD34D'},
- {id:'cyber', name:'سيبربانك وردي', dark:true, bg:'#12040F', bg2:'#2A0A24', bg3:'#12040F', ink:'#FDF2F8', body:'#FBCFE8', mut:'#F472B6', aqua:'#EC4899', teal:'#F472B6', green:'#34D399', blue:'#8B5CF6', rose:'#EC4899', rose2:'#BE185D', nav:'#12040F', sheet:'#1E0719', input:'#2A0A24', toast:'#240A1F', ring1:'#F472B6', ring2:'#EC4899', ring3:'#8B5CF6', onAccent:'#12040F', amber:'#FCD34D'},
- {id:'blackgold', name:'أسود ذهبي', dark:true, bg:'#000000', bg2:'#1A1503', bg3:'#000000', ink:'#FFFBEB', body:'#FDE68A', mut:'#CA8A04', aqua:'#FFD700', teal:'#F59E0B', green:'#4ADE80', blue:'#FFD700', rose:'#F87171', rose2:'#DC2626', nav:'#000000', sheet:'#0D0A02', input:'#1A1503', toast:'#171204', ring1:'#FFD700', ring2:'#F59E0B', ring3:'#B45309', onAccent:'#000000', amber:'#FCD34D'},
- {id:'midnight', name:'تركواز ليلي', dark:true, bg:'#02181A', bg2:'#04363A', bg3:'#02181A', ink:'#ECFEFF', body:'#A5F3FC', mut:'#67E8F9', aqua:'#06B6D4', teal:'#2DD4BF', green:'#34D399', blue:'#0EA5E9', rose:'#FB7185', rose2:'#E11D48', nav:'#02181A', sheet:'#032426', input:'#04363A', toast:'#042E30', ring1:'#2DD4BF', ring2:'#06B6D4', ring3:'#0EA5E9', onAccent:'#02181A', amber:'#FCD34D'},
- {id:'graphite', name:'جرافيت أزرق', dark:true, bg:'#0F1115', bg2:'#1C2333', bg3:'#0F1115', ink:'#F1F5F9', body:'#CBD5E1', mut:'#94A3B8', aqua:'#64748B', teal:'#94A3B8', green:'#4ADE80', blue:'#60A5FA', rose:'#F87171', rose2:'#DC2626', nav:'#0F1115', sheet:'#151923', input:'#1C2333', toast:'#1A1F2B', ring1:'#94A3B8', ring2:'#64748B', ring3:'#38BDF8', onAccent:'#0F1115', amber:'#FCD34D'},
- {id:'aurora', name:'شفق قطبي', dark:true, bg:'#04120F', bg2:'#0A2A22', bg3:'#04120F', ink:'#EFFFF8', body:'#C7E8D8', mut:'#7FB89E', aqua:'#34FFAA', teal:'#38BDF8', green:'#34FFAA', blue:'#38BDF8', rose:'#FB7185', rose2:'#F43F5E', nav:'#051A14', sheet:'#07231B', input:'#0A2A22', toast:'#0A2A22', ring1:'#34FFAA', ring2:'#38BDF8', ring3:'#8B5CF6', onAccent:'#04120F', amber:'#FCD34D'},
- {id:'nightforest', name:'غابة ليلية', dark:true, bg:'#020F05', bg2:'#0A2E14', bg3:'#020F05', ink:'#F0FDF4', body:'#BBF7D0', mut:'#86EFAC', aqua:'#22C55E', teal:'#4ADE80', green:'#22C55E', blue:'#2DD4BF', rose:'#FB7185', rose2:'#E11D48', nav:'#020F05', sheet:'#041A0B', input:'#0A2E14', toast:'#062312', ring1:'#4ADE80', ring2:'#22C55E', ring3:'#15803D', onAccent:'#020F05', amber:'#FCD34D'},
- {id:'darkwine', name:'نبيتي داكن', dark:true, bg:'#12030A', bg2:'#2C0716', bg3:'#12030A', ink:'#FFF1F2', body:'#FECDD3', mut:'#F9A8D4', aqua:'#BE185D', teal:'#E879F9', green:'#4ADE80', blue:'#8B5CF6', rose:'#E11D48', rose2:'#9F1239', nav:'#12030A', sheet:'#1C0512', input:'#2C0716', toast:'#250614', ring1:'#F472B6', ring2:'#BE185D', ring3:'#881337', onAccent:'#12030A', amber:'#FCD34D'},
+ {id:'indigo', name:'نيلي ملكي', dark:true, bg:'#0B0A2A', bg2:'#1C1760', bg3:'#0B0A2A', ink:'#EEF0FF', body:'#C7CBFA', mut:'#8B90E8', aqua:'#818CF8', teal:'#C084FC', green:'#34D399', blue:'#60A5FA', rose:'#FB7185', rose2:'#E11D48', nav:'#0B0A2A', sheet:'#131042', input:'#1C1760', toast:'#15124A', ring1:'#818CF8', ring2:'#C084FC', ring3:'#F472B6', onAccent:'#0B0A2A', amber:'#FCD34D'},
+ {id:'lime', name:'ليموني ليلي', dark:true, bg:'#0C1405', bg2:'#1C2E0A', bg3:'#0C1405', ink:'#F7FEE7', body:'#D9F99D', mut:'#A3C585', aqua:'#A3E635', teal:'#65A30D', green:'#A3E635', blue:'#38BDF8', rose:'#FB7185', rose2:'#E11D48', nav:'#0C1405', sheet:'#132007', input:'#1C2E0A', toast:'#162408', ring1:'#A3E635', ring2:'#4ADE80', ring3:'#FACC15', onAccent:'#0C1405', amber:'#FCD34D'},
+ {id:'coral', name:'مرجاني عميق', dark:true, bg:'#1A0B0B', bg2:'#331414', bg3:'#1A0B0B', ink:'#FFF1F0', body:'#FECACA', mut:'#F0A3A3', aqua:'#FB7185', teal:'#F97316', green:'#4ADE80', blue:'#F472B6', rose:'#EF4444', rose2:'#E11D48', nav:'#1A0B0B', sheet:'#250F0F', input:'#331414', toast:'#291010', ring1:'#FB7185', ring2:'#F97316', ring3:'#FACC15', onAccent:'#1A0B0B', amber:'#FCD34D'},
+ {id:'blackturq', name:'فيروزي أسود', dark:true, bg:'#021214', bg2:'#06303A', bg3:'#021214', ink:'#ECFEFF', body:'#A5F3FC', mut:'#5FB8C4', aqua:'#14B8A6', teal:'#22D3EE', green:'#2DD4BF', blue:'#0EA5E9', rose:'#FB7185', rose2:'#E11D48', nav:'#021214', sheet:'#042025', input:'#06303A', toast:'#04242B', ring1:'#2DD4BF', ring2:'#14B8A6', ring3:'#0EA5E9', onAccent:'#021214', amber:'#FCD34D'},
+ {id:'smokypink', name:'وردي دخاني', dark:true, bg:'#170D14', bg2:'#2E1A28', bg3:'#170D14', ink:'#FDF2F8', body:'#FBCFE8', mut:'#C49AB4', aqua:'#F9A8D4', teal:'#E879F9', green:'#6EE7B7', blue:'#A78BFA', rose:'#EC4899', rose2:'#E11D48', nav:'#170D14', sheet:'#21131D', input:'#2E1A28', toast:'#251520', ring1:'#F9A8D4', ring2:'#E879F9', ring3:'#A78BFA', onAccent:'#170D14', amber:'#FCD34D'},
+ {id:'electric', name:'أزرق كهربائي', dark:true, bg:'#030B24', bg2:'#0A1E5C', bg3:'#030B24', ink:'#EFF6FF', body:'#BFDBFE', mut:'#7DA7E8', aqua:'#3B82F6', teal:'#22D3EE', green:'#34D399', blue:'#2563EB', rose:'#FB7185', rose2:'#E11D48', nav:'#030B24', sheet:'#06143D', input:'#0A1E5C', toast:'#071646', ring1:'#60A5FA', ring2:'#3B82F6', ring3:'#22D3EE', onAccent:'#030B24', amber:'#FCD34D'},
+ {id:'olive', name:'زيتوني داكن', dark:true, bg:'#12140A', bg2:'#242A12', bg3:'#12140A', ink:'#F7FEE7', body:'#E7F0C8', mut:'#A8B585', aqua:'#B5C65C', teal:'#84CC16', green:'#A3C585', blue:'#7FB069', rose:'#E07856', rose2:'#E11D48', nav:'#12140A', sheet:'#1A1E0E', input:'#242A12', toast:'#1D210F', ring1:'#B5C65C', ring2:'#84CC16', ring3:'#E7C9A9', onAccent:'#12140A', amber:'#FCD34D'},
+ {id:'burnt', name:'برتقالي محروق', dark:true, bg:'#180D05', bg2:'#331A08', bg3:'#180D05', ink:'#FFF7ED', body:'#FED7AA', mut:'#C4906B', aqua:'#F97316', teal:'#FB923C', green:'#84CC16', blue:'#F59E0B', rose:'#EF4444', rose2:'#E11D48', nav:'#180D05', sheet:'#241306', input:'#331A08', toast:'#281507', ring1:'#FB923C', ring2:'#F97316', ring3:'#DC2626', onAccent:'#180D05', amber:'#FCD34D'},
+ {id:'silver', name:'فضي قمري', dark:true, bg:'#0C0E14', bg2:'#1A1F2E', bg3:'#0C0E14', ink:'#F8FAFC', body:'#E2E8F0', mut:'#94A3B8', aqua:'#CBD5E1', teal:'#94A3B8', green:'#4ADE80', blue:'#7DD3FC', rose:'#FB7185', rose2:'#E11D48', nav:'#0C0E14', sheet:'#121620', input:'#1A1F2E', toast:'#141824', ring1:'#E2E8F0', ring2:'#94A3B8', ring3:'#64748B', onAccent:'#0C0E14', amber:'#FCD34D'},
+ {id:'wine', name:'خمري ليلي', dark:true, bg:'#170510', bg2:'#320A20', bg3:'#170510', ink:'#FFF1F2', body:'#FECDD3', mut:'#C48AA3', aqua:'#DB2777', teal:'#F472B6', green:'#4ADE80', blue:'#A78BFA', rose:'#E11D48', rose2:'#E11D48', nav:'#170510', sheet:'#230717', input:'#320A20', toast:'#27081A', ring1:'#F472B6', ring2:'#DB2777', ring3:'#7C3AED', onAccent:'#170510', amber:'#FCD34D'},
+ {id:'midsky', name:'سماوي منتصف الليل', dark:true, bg:'#040A1E', bg2:'#0A1C42', bg3:'#040A1E', ink:'#F0F9FF', body:'#BAE6FD', mut:'#6FA8D8', aqua:'#38BDF8', teal:'#818CF8', green:'#34D399', blue:'#2563EB', rose:'#FB7185', rose2:'#E11D48', nav:'#040A1E', sheet:'#07122E', input:'#0A1C42', toast:'#081534', ring1:'#38BDF8', ring2:'#818CF8', ring3:'#C084FC', onAccent:'#040A1E', amber:'#FCD34D'},
+ {id:'rosegold', name:'ذهبي وردي', dark:true, bg:'#160D0E', bg2:'#2E1A1D', bg3:'#160D0E', ink:'#FFF7F5', body:'#F5D5CE', mut:'#C49A94', aqua:'#E8A798', teal:'#F2C4B3', green:'#8FBF6B', blue:'#C48AA3', rose:'#E07856', rose2:'#E11D48', nav:'#160D0E', sheet:'#211315', input:'#2E1A1D', toast:'#241517', ring1:'#F2C4B3', ring2:'#E8A798', ring3:'#C47A6B', onAccent:'#160D0E', amber:'#FCD34D'},
+ {id:'glassgreen', name:'أخضر زجاجي', dark:true, bg:'#04150F', bg2:'#0A2E22', bg3:'#04150F', ink:'#ECFDF5', body:'#A7F3D0', mut:'#5FA88C', aqua:'#34D399', teal:'#2DD4BF', green:'#10B981', blue:'#38BDF8', rose:'#FB7185', rose2:'#E11D48', nav:'#04150F', sheet:'#072018', input:'#0A2E22', toast:'#08241A', ring1:'#34D399', ring2:'#2DD4BF', ring3:'#0EA5E9', onAccent:'#04150F', amber:'#FCD34D'},
+ {id:'neonnavy', name:'كحلي نيون', dark:true, bg:'#050514', bg2:'#10102E', bg3:'#050514', ink:'#EEF2FF', body:'#C7D2FE', mut:'#7C83C4', aqua:'#6366F1', teal:'#22D3EE', green:'#34D399', blue:'#4338CA', rose:'#F472B6', rose2:'#E11D48', nav:'#050514', sheet:'#0A0A20', input:'#10102E', toast:'#0C0C24', ring1:'#6366F1', ring2:'#22D3EE', ring3:'#E879F9', onAccent:'#050514', amber:'#FCD34D'},
+ {id:'peach', name:'خوخي ليلي', dark:true, bg:'#170E0A', bg2:'#2E1C14', bg3:'#170E0A', ink:'#FFF7ED', body:'#FDE8D7', mut:'#C4A08A', aqua:'#FDBA74', teal:'#FB923C', green:'#A3C585', blue:'#F9A8D4', rose:'#F97316', rose2:'#E11D48', nav:'#170E0A', sheet:'#21140E', input:'#2E1C14', toast:'#251610', ring1:'#FDBA74', ring2:'#FB923C', ring3:'#F472B6', onAccent:'#170E0A', amber:'#FCD34D'},
+ {id:'lavgray', name:'رمادي لافندر', dark:true, bg:'#100F18', bg2:'#201E33', bg3:'#100F18', ink:'#F5F3FF', body:'#DDD6FE', mut:'#9D97C4', aqua:'#A78BFA', teal:'#C4B5FD', green:'#6EE7B7', blue:'#818CF8', rose:'#FB7185', rose2:'#E11D48', nav:'#100F18', sheet:'#171624', input:'#201E33', toast:'#1A1828', ring1:'#C4B5FD', ring2:'#A78BFA', ring3:'#818CF8', onAccent:'#100F18', amber:'#FCD34D'},
+ {id:'tropical', name:'تركوازي استوائي', dark:true, bg:'#03202A', bg2:'#074B5C', bg3:'#03202A', ink:'#ECFEFF', body:'#A5F3FC', mut:'#5FB8C4', aqua:'#22D3EE', teal:'#34D399', green:'#A3E635', blue:'#0EA5E9', rose:'#FB7185', rose2:'#E11D48', nav:'#03202A', sheet:'#053340', input:'#074B5C', toast:'#053A48', ring1:'#22D3EE', ring2:'#06B6D4', ring3:'#34D399', onAccent:'#03202A', amber:'#FCD34D'},
+ {id:'choco', name:'بني شوكولاتة', dark:true, bg:'#140C08', bg2:'#2A1A10', bg3:'#140C08', ink:'#FFF8F0', body:'#E8D5C4', mut:'#B08D6F', aqua:'#D29B6C', teal:'#E7C9A9', green:'#8FBF6B', blue:'#C48A5A', rose:'#E07856', rose2:'#E11D48', nav:'#140C08', sheet:'#1E120C', input:'#2A1A10', toast:'#21140D', ring1:'#E7C9A9', ring2:'#D29B6C', ring3:'#A86B3C', onAccent:'#140C08', amber:'#FCD34D'},
+ {id:'space', name:'أرجواني فضائي', dark:true, bg:'#0A0518', bg2:'#1C0F3D', bg3:'#0A0518', ink:'#F5F0FF', body:'#DDD0FA', mut:'#9D8AE0', aqua:'#8B5CF6', teal:'#E879F9', green:'#34D399', blue:'#6366F1', rose:'#F472B6', rose2:'#E11D48', nav:'#0A0518', sheet:'#120A29', input:'#1C0F3D', toast:'#150B2E', ring1:'#8B5CF6', ring2:'#E879F9', ring3:'#22D3EE', onAccent:'#0A0518', amber:'#FCD34D'},
+ {id:'mono', name:'أبيض وأسود', dark:true, bg:'#000000', bg2:'#161616', bg3:'#000000', ink:'#FFFFFF', body:'#E5E5E5', mut:'#9CA3AF', aqua:'#FFFFFF', teal:'#D4D4D4', green:'#4ADE80', blue:'#E5E5E5', rose:'#F87171', rose2:'#E11D48', nav:'#000000', sheet:'#0A0A0A', input:'#161616', toast:'#0D0D0D', ring1:'#FFFFFF', ring2:'#A3A3A3', ring3:'#525252', onAccent:'#000000', amber:'#FCD34D'},
 ];
-let themeId = 'ocean';
-try { themeId = localStorage.getItem(THEME_KEY) || 'ocean'; } catch (e) {}
+let themeId = 'indigo';
+try { themeId = localStorage.getItem(THEME_KEY) || 'indigo'; } catch (e) {}
 function applyTheme(id){
-  const t = THEMES.find(x => x.id === id) || THEMES[6];
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
   themeId = t.id;
   const r = document.documentElement.style;
   const set = (k, v) => r.setProperty(k, v);
@@ -424,37 +527,13 @@ function wavePath(pts){
 }
 
 function render(){
-  $('heroMonth').textContent = 'ج.م · ' + monthLabel(cur);
   $('monthLabel').textContent = monthLabel(cur);
   $('monthLabel2').textContent = monthLabel(cur);
-  const list = monthTx(cur);
-  const inc = list.filter(t => t.kind === 'inc').reduce((a, t) => a + t.amt, 0);
-  const exp = list.filter(t => t.kind === 'exp').reduce((a, t) => a + t.amt, 0);
-  $('heroBal').textContent = fmt(inc - exp);
-  $('heroInc').textContent = fmt(inc);
-  $('heroExp').textContent = fmt(exp);
-  // ring arc: expense share of income
-  const share = inc > 0 ? Math.min(1, exp / inc) : (exp > 0 ? 1 : 0);
-  const frac = (inc === 0 && exp === 0) ? 1 : Math.max(0.06, share);
-  $('ringArc').setAttribute('stroke-dashoffset', String(Math.round(641 * (1 - frac))));
-  // weekly wave chart
-  const days = [];
-  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
-  const data = days.map(d => S.tx.filter(t => t.kind === 'exp' && t.date === dstr(d)).reduce((a, t) => a + t.amt, 0));
-  const weekTotal = data.reduce((a, v) => a + v, 0);
-  $('weekTotal').textContent = weekTotal ? fmt(weekTotal) + ' ج.م' : '';
-  const mx = Math.max(1, ...data);
-  const pts = data.map((v, k) => [k * 50 + 10, 78 - v / mx * 56]);
-  const line = wavePath(pts);
-  const area = line + ' L' + (6 * 50 + 10) + ',92 L10,92 Z';
-  $('weekChart').innerHTML = '<svg viewBox="0 0 310 92"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + AQUA + '" stop-opacity=".45"/><stop offset="1" stop-color="' + AQUA + '" stop-opacity="0"/></linearGradient></defs><path d="' + area + '" fill="url(#wg)"/><path d="' + line + '" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ' + TEAL + 'B3)"/></svg>';
-  // latest as rounded cards
-  const last = S.tx.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 6);
-  $('latestList').innerHTML = last.length ? last.map(txCard).join('') : '<div class="empty">لسه مفيش معاملات. دوس «+» وسجل أول معاملة.</div>';
-  renderInsights(); renderTxList(); renderTrend(); renderCats(); renderGoal(); renderSettings(); renderAddChips();
+  renderHome();
+  renderTxList(); renderTrend(); renderCats(); renderGoal(); renderSettings(); renderAddChips();
 }
 
-function renderInsights(){
+function insightsCards(){
   const list = monthTx(cur);
   const exp = list.filter(t => t.kind === 'exp');
   const expSum = exp.reduce((a, t) => a + t.amt, 0);
@@ -469,10 +548,167 @@ function renderInsights(){
   let cmp, cmpCls = '';
   if (!prevSum) cmp = '—';
   else { const pct = Math.round((expSum - prevSum) / prevSum * 100); cmp = (pct > 0 ? '▲ ' : '▼ ') + Math.abs(pct) + '%'; cmpCls = pct > 0 ? 'bad' : 'good'; }
-  $('insightsGrid').innerHTML =
-    '<div class="icard"><small>متوسط مصروف اليوم</small><b>' + fmt(avg) + ' ج</b><div class="sub">على ' + elapsed + ' يوم</div></div>'
+  return '<div class="icard"><small>متوسط مصروف اليوم</small><b>' + fmt(avg) + ' ج</b><div class="sub">على ' + elapsed + ' يوم</div></div>'
     + '<div class="icard"><small>أكبر مصروف الشهر</small><b>' + (big ? fmt(big.amt) + ' ج' : '—') + '</b><div class="sub">' + (big ? esc(big.note || big.cat) : 'لسه مفيش مصروفات') + '</div></div>'
     + '<div class="icard" style="grid-column:span 2"><small>مقارنة بالشهر اللي فات</small><b class="' + cmpCls + '">' + cmp + '</b><div class="sub">' + (prevSum ? 'الشهر اللي فات ' + fmt(prevSum) + ' ج' : 'مفيش بيانات قبل كده') + '</div></div>';
+}
+/* ===== 12 switchable home layouts (شكل الواجهة) ===== */
+const LAYOUT_KEY = 'miz_layout';
+const LAYOUTS = [
+  {id:'wallet', name:'بطاقة المحفظة'}, {id:'giant', name:'الرقم العملاق'},
+  {id:'gauge', name:'نصف دايرة'}, {id:'tiles', name:'شبكة البلاطات'},
+  {id:'wavehero', name:'الموجة العريضة'}, {id:'donut', name:'الدونات الجانبية'},
+  {id:'timeline', name:'الخط الزمني'}, {id:'glass', name:'زجاجي عائم'},
+  {id:'bars', name:'أعمدة الأسبوع'}, {id:'doublering', name:'الدايرة المزدوجة'},
+  {id:'progress', name:'شريط التقدم'}, {id:'stacked', name:'البطاقات المتراكبة'}
+];
+let layoutId = 'wallet';
+try { layoutId = localStorage.getItem(LAYOUT_KEY) || 'wallet'; } catch (e) {}
+function applyLayout(id){
+  if (!LAYOUTS.some(l => l.id === id)) id = 'wallet';
+  layoutId = id;
+  try { localStorage.setItem(LAYOUT_KEY, id); } catch (e) {}
+  render();
+}
+function renderLayouts(){
+  const g = $('layoutsGrid'); if (!g) return;
+  g.innerHTML = LAYOUTS.map((l, i) => '<button class="layout-sw' + (l.id === layoutId ? ' on' : '') + '" data-layout="' + l.id + '"><span class="lay-num">' + (i + 1) + '</span><span>' + l.name + '</span></button>').join('');
+  const n = $('layoutName'); if (n) n.textContent = (LAYOUTS.find(l => l.id === layoutId) || {}).name || '';
+}
+function homeData(){
+  const list = monthTx(cur);
+  const inc = list.filter(t => t.kind === 'inc').reduce((a, t) => a + t.amt, 0);
+  const exp = list.filter(t => t.kind === 'exp').reduce((a, t) => a + t.amt, 0);
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  const week = days.map(d => S.tx.filter(t => t.kind === 'exp' && t.date === dstr(d)).reduce((a, t) => a + t.amt, 0));
+  const latest = S.tx.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 6);
+  const byCat = {};
+  list.filter(t => t.kind === 'exp').forEach(t => { byCat[t.cat] = (byCat[t.cat] || 0) + t.amt; });
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return { inc, exp, bal: inc - exp, week, weekTotal: week.reduce((a, v) => a + v, 0),
+           latest, cats, month: monthLabel(cur) };
+}
+const secHead = (t, r, mt) => '<div class="sec-head" style="margin-top:' + (mt === undefined ? 22 : mt) + 'px"><h2 class="sec">' + t + '</h2>' + (r || '') + '</div>';
+const weekHead = (D, mt) => secHead('مصروفات الأسبوع', D.weekTotal ? '<span class="total">' + fmt(D.weekTotal) + ' ج.م</span>' : '', mt);
+const insightsSec = () => secHead('نبض الشهر') + '<div class="insights">' + insightsCards() + '</div>';
+const latestSec = D => secHead('أحدث المعاملات', '<button class="link" data-goto="list">عرض الكل</button>')
+  + (D.latest.length ? D.latest.map(txCard).join('') : '<div class="empty">لسه مفيش معاملات. دوس «+» وسجل أول معاملة.</div>')
+  + '<div id="goalHint"></div>';
+function weekWaveSvg(D){
+  const mx = Math.max(1, ...D.week);
+  const pts = D.week.map((v, k) => [k * 50 + 10, 78 - v / mx * 56]);
+  const line = wavePath(pts);
+  const area = line + ' L310,92 L10,92 Z';
+  return '<svg viewBox="0 0 310 92"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + AQUA + '" stop-opacity=".45"/><stop offset="1" stop-color="' + AQUA + '" stop-opacity="0"/></linearGradient></defs><path d="' + area + '" fill="url(#wg)"/><path d="' + line + '" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ' + TEAL + 'B3)"/></svg>';
+}
+const weekWave = D => weekWaveSvg(D) + '<div class="wave-days">' + DAYS.map(d => '<span>' + d + '</span>').join('') + '</div>';
+function weekBars(D){
+  const mx = Math.max(1, ...D.week);
+  return '<div class="wbars">' + D.week.map((v, i) =>
+    '<div class="col"><div class="track"><div class="barcol" style="height:' + Math.max(6, Math.round(v / mx * 100)) + '%"></div></div><div class="dl">' + DAYS[i] + '</div></div>'
+  ).join('') + '</div>';
+}
+const LAYOUT_FN = {
+  wallet: D => '<div class="lay-wallet">'
+    + '<div class="lay-wallet-top"><span>💳 ميزانيتي</span><span>' + D.month + '</span></div>'
+    + '<div class="lay-wallet-lbl">الرصيد الحالي</div>'
+    + '<div class="lay-wallet-bal">' + fmt(D.bal) + ' <span>ج.م</span></div>'
+    + '<div class="lay-wallet-row"><span>الدخل <b>' + fmt(D.inc) + '</b></span><span>المصروفات <b>' + fmt(D.exp) + '</b></span></div></div>'
+    + weekHead(D) + weekBars(D) + insightsSec() + latestSec(D),
+  giant: D => '<div class="lay-giant-top"><span>ميزانيتي</span><span>' + D.month + '</span></div>'
+    + '<div class="lay-giant-lbl">الرصيد الحالي</div>'
+    + '<div class="lay-giant-bal">' + fmt(D.bal) + '<span> ج</span></div>'
+    + '<div class="lay-giant-row"><span>الدخل <b class="pos">+' + fmt(D.inc) + '</b></span><span>المصروفات <b class="neg">-' + fmt(D.exp) + '</b></span></div>'
+    + '<div class="lay-hr"></div>'
+    + weekHead(D) + weekBars(D) + insightsSec() + latestSec(D),
+  gauge: D => {
+    const frac = D.inc > 0 ? Math.max(0, Math.min(1, D.bal / D.inc)) : (D.exp > 0 ? 0 : 1);
+    return '<div class="lay-gauge">'
+      + '<svg viewBox="0 0 220 125"><path d="M15,115 A95,95 0 0 1 205,115" fill="none" stroke="var(--track)" stroke-width="16" stroke-linecap="round"/>'
+      + '<path d="M15,115 A95,95 0 0 1 205,115" fill="none" stroke="var(--aqua)" stroke-width="16" stroke-linecap="round" stroke-dasharray="298" stroke-dashoffset="' + Math.round(298 * (1 - frac)) + '"/></svg>'
+      + '<div class="lay-gauge-in"><span>الرصيد الحالي</span><b>' + fmt(D.bal) + ' ج</b></div>'
+      + '<div class="lay-gauge-row"><span class="pos">● الدخل ' + fmt(D.inc) + '</span><span class="warn">● المصروفات ' + fmt(D.exp) + '</span></div></div>'
+      + weekHead(D) + weekWave(D) + insightsSec() + latestSec(D);
+  },
+  tiles: D => '<div class="lay-tiles">'
+    + '<div class="lay-tile wide"><small>الرصيد الحالي</small><b>' + fmt(D.bal) + ' ج</b><span>' + D.month + '</span></div>'
+    + '<div class="lay-tile"><small>الدخل</small><b class="pos">' + fmt(D.inc) + '</b></div>'
+    + '<div class="lay-tile"><small>المصروفات</small><b class="neg">' + fmt(D.exp) + '</b></div>'
+    + '<div class="lay-tile"><small>الأسبوع ده</small><b class="acc">' + fmt(D.weekTotal) + '</b></div>'
+    + '<div class="lay-tile"><small>أكبر بند</small><b class="warn">' + (D.cats.length ? fmt(D.cats[0][1]) : '—') + '</b><span>' + (D.cats.length ? esc(D.cats[0][0]) : '') + '</span></div></div>'
+    + insightsSec() + latestSec(D),
+  wavehero: D => '<div class="lay-hero"><div class="lay-hero-in"><span>الرصيد الحالي</span><b>' + fmt(D.bal) + ' ج</b>'
+    + '<div class="lay-hero-row"><span>الدخل <b>' + fmt(D.inc) + '</b></span><span>المصروفات <b>' + fmt(D.exp) + '</b></span></div></div>'
+    + weekWaveSvg(D) + '</div>'
+    + weekHead(D) + weekBars(D) + insightsSec() + latestSec(D),
+  donut: D => {
+    const tot = D.inc + D.exp, p = tot ? Math.round(D.inc / tot * 100) : 50;
+    const catBars = D.cats.map((c, i) => '<div class="lay-catbar"><div class="lay-catbar-top"><span>' + esc(c[0]) + '</span><span>' + fmt(c[1]) + ' ج</span></div>'
+      + '<div class="bar"><i style="width:' + (D.cats[0][1] ? Math.round(c[1] / D.cats[0][1] * 100) : 0) + '%;background:' + PALETTE[i % PALETTE.length] + '"></i></div></div>').join('');
+    return '<div class="lay-donut-row">'
+      + '<div class="lay-donut" style="background:conic-gradient(var(--aqua) 0 ' + p + '%,var(--amber) ' + p + '% 100%)"><div class="lay-donut-in"><span>الرصيد</span><b>' + fmt(D.bal) + '</b><span>ج.م</span></div></div>'
+      + '<div class="lay-donut-stats">'
+      + '<div><small>● الدخل</small><b>' + fmt(D.inc) + ' ج</b></div>'
+      + '<div><small>● المصروفات</small><b>' + fmt(D.exp) + ' ج</b></div>'
+      + '<div><small>الأسبوع ده</small><b class="acc">' + fmt(D.weekTotal) + ' ج</b></div>'
+      + '</div></div>'
+      + (D.cats.length ? secHead('أكبر بنود المصروف') + catBars : '')
+      + insightsSec() + latestSec(D);
+  },
+  timeline: D => {
+    const items = S.tx.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 8);
+    let html = '<div class="lay-tl-head"><div><small>الرصيد الحالي · ' + D.month + '</small><b>' + fmt(D.bal) + ' ج</b></div>'
+      + '<div class="lay-tl-side"><span class="pos">الدخل ' + fmt(D.inc) + '</span><span class="neg">المصروفات ' + fmt(D.exp) + '</span></div></div>'
+      + '<div class="lay-hr"></div>';
+    if (!items.length) html += '<div class="empty">لسه مفيش معاملات. دوس «+» وسجل أول معاملة.</div>';
+    let lastDay = null;
+    items.forEach((t, i) => {
+      const dl = dayLabel(t.date);
+      if (dl !== lastDay) { html += '<div class="lay-tl-day">' + (dl === 'اليوم' ? 'النهاردة' : dl === 'أمس' ? 'امبارح' : dl) + '</div>'; lastDay = dl; }
+      html += '<div class="lay-tl-item"><div class="lay-tl-rail"><span class="lay-tl-ic">' + iconFor(t.cat) + '</span>'
+        + (i < items.length - 1 ? '<span class="lay-tl-line"></span>' : '') + '</div>'
+        + '<div class="lay-tl-body"><div class="lay-tl-top"><b>' + esc(t.note || t.cat) + '</b><b class="' + (t.kind === 'inc' ? 'pos' : '') + '">' + (t.kind === 'inc' ? '+' : '-') + fmt2(t.amt) + '</b></div>'
+        + '<small>' + esc(t.cat) + (t.time ? ' · ' + esc(t.time) : '') + '</small></div>'
+        + '<button class="del" data-del="' + t.id + '" aria-label="حذف">🗑</button></div>';
+    });
+    return html + '<button class="lay-more" data-goto="list">عرض كل المعاملات</button>' + insightsSec() + '<div id="goalHint"></div>';
+  },
+  glass: D => '<div class="lay-glass-wrap"><div class="lay-blob b1"></div><div class="lay-blob b2"></div>'
+    + '<div class="lay-glass"><span class="lay-glass-lbl">الرصيد الحالي</span><b class="lay-glass-bal">' + fmt(D.bal) + ' ج</b>'
+    + '<div class="lay-glass-row"><span>الدخل<br><b>' + fmt(D.inc) + '</b></span><span>المصروفات<br><b>' + fmt(D.exp) + '</b></span></div></div>'
+    + '<div class="lay-glass soft">' + weekHead(D, 0) + weekBars(D) + '</div></div>'
+    + insightsSec() + latestSec(D),
+  bars: D => '<div class="lay-bars-head"><span>الرصيد الحالي</span><b>' + fmt(D.bal) + ' ج</b>'
+    + '<div class="lay-bars-row"><span class="pos">الدخل ' + fmt(D.inc) + '</span><span class="neg">المصروفات ' + fmt(D.exp) + '</span></div></div>'
+    + '<div class="lay-panel">' + weekHead(D, 0) + weekBars(D) + '</div>'
+    + insightsSec() + latestSec(D),
+  doublering: D => {
+    const fo = D.inc > 0 ? Math.max(0, Math.min(1, D.bal / D.inc)) : (D.exp > 0 ? 0 : 1);
+    const fi = D.inc > 0 ? Math.min(1, D.exp / D.inc) : (D.exp > 0 ? 1 : 0);
+    return '<div class="lay-dr-wrap"><div class="lay-dr outer" style="background:conic-gradient(var(--aqua) 0 ' + Math.round(fo * 100) + '%,var(--track) ' + Math.round(fo * 100) + '% 100%)">'
+      + '<div class="lay-dr mid"><div class="lay-dr inner" style="background:conic-gradient(var(--amber) 0 ' + Math.round(fi * 100) + '%,var(--track) ' + Math.round(fi * 100) + '% 100%)">'
+      + '<div class="lay-dr center"><span>الرصيد</span><b>' + fmt(D.bal) + '</b><span>ج.م</span></div>'
+      + '</div></div></div></div>'
+      + '<div class="lay-dr-legend"><span class="acc">● الدخل ' + fmt(D.inc) + '</span><span class="warn">● المصروفات ' + fmt(D.exp) + '</span></div>'
+      + weekHead(D) + weekWave(D) + insightsSec() + latestSec(D);
+  },
+  progress: D => {
+    const pct = D.inc > 0 ? Math.min(100, Math.round(D.exp / D.inc * 100)) : (D.exp > 0 ? 100 : 0);
+    return '<div class="lay-prog-head"><span>الرصيد الحالي · ' + D.month + '</span><b>' + fmt(D.bal) + ' ج</b></div>'
+      + '<div class="lay-panel"><div class="lay-prog-top"><span>صرفت من دخلك</span><b>' + pct + '%</b></div>'
+      + '<div class="lay-prog-bar"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="lay-prog-sub"><span>المصروفات ' + fmt(D.exp) + '</span><span>الدخل ' + fmt(D.inc) + '</span></div></div>'
+      + weekHead(D) + weekBars(D) + insightsSec() + latestSec(D);
+  },
+  stacked: D => '<div class="lay-stack"><div class="lay-stack-back"></div><div class="lay-stack-back b2"></div>'
+    + '<div class="lay-stack-front"><span>الرصيد الحالي</span><b>' + fmt(D.bal) + ' ج</b>'
+    + '<div class="lay-stack-row"><span>الدخل <b>' + fmt(D.inc) + '</b></span><span>المصروفات <b>' + fmt(D.exp) + '</b></span></div></div></div>'
+    + weekHead(D) + weekWave(D) + insightsSec() + latestSec(D)
+};
+function renderHome(){
+  const D = homeData();
+  $('homeWrap').innerHTML = (LAYOUT_FN[layoutId] || LAYOUT_FN.wallet)(D);
 }
 function txCard(t){
   const sub = esc(t.cat) + ' · ' + dayLabel(t.date) + (t.time ? ' · ' + esc(t.time) : '');
@@ -552,6 +788,7 @@ function renderSettings(){
   const chips = (arr, k) => arr.map((c, i) => '<span class="setchip"><span class="cdot" style="background:' + (k === 'exp' ? catColor(c) : AQUA) + '"></span>' + esc(c) + '<button class="del" data-rm="' + k + ':' + i + '">✕</button></span>').join('') + '<span class="setchip add" data-addchip="' + k + '">+ بند</span>';
   $('expCats').innerHTML = chips(S.expCats, 'exp');
   $('incCats').innerHTML = chips(S.incCats, 'inc');
+  renderLayouts();
   renderThemes();
 }
 function renderAddChips(){
@@ -564,7 +801,7 @@ function renderAddChips(){
 
 function showView(v){
   closeSheet();
-  ['home','home2','home3','home4','goal','list','reports','settings'].forEach(k => $('view-' + k).classList.toggle('hide', !(v === 'home' ? (k === 'home' || k === 'home2' || k === 'home3' || k === 'home4') : k === v)));
+  ['home','goal','list','reports','settings'].forEach(k => $('view-' + k).classList.toggle('hide', k !== v));
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
   window.scrollTo(0, 0);
 }
@@ -573,7 +810,6 @@ function openSheet(){ $('sheet').classList.remove('hide'); $('sheetOv').classLis
 function closeSheet(){ $('sheet').classList.add('hide'); $('sheetOv').classList.add('hide'); }
 $('sheetClose').onclick = closeSheet;
 $('sheetOv').onclick = closeSheet;
-$('viewAll').onclick = () => goTo('list');
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { if (b.dataset.view === 'add') openSheet(); else goTo(b.dataset.view); });
 function shiftMonth(d){ cur = new Date(cur.getFullYear(), cur.getMonth() + d, 1); render(); }
 $('prevM').onclick = () => shiftMonth(-1);
@@ -637,6 +873,10 @@ document.addEventListener('click', e => {
   const t = e.target;
   const th = t.closest ? t.closest('[data-theme]') : null;
   if (th) { applyTheme(th.dataset.theme); render(); return; }
+  const ly = t.closest ? t.closest('[data-layout]') : null;
+  if (ly) { applyLayout(ly.dataset.layout); return; }
+  const gt = t.closest ? t.closest('[data-goto]') : null;
+  if (gt) { goTo(gt.dataset.goto); return; }
   if (t.dataset.cat !== undefined) { selCat = t.dataset.cat; renderAddChips(); }
   if (t.dataset.addchip !== undefined) { const k = t.dataset.addchip; const row = k === 'exp' ? $('expAddRow') : $('incAddRow'); const inp = k === 'exp' ? $('newExpCat') : $('newIncCat'); row.classList.toggle('hide'); if (!row.classList.contains('hide')) inp.focus(); }
   if (t.dataset.met !== undefined) { selMet = t.dataset.met; renderAddChips(); }
