@@ -285,6 +285,19 @@ nav button.add svg{width:28px;height:28px;margin:0 auto}
 .layout-sw{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 6px;color:var(--body);font:inherit;font-size:12px;cursor:pointer;display:grid;gap:7px;justify-items:center}
 .layout-sw .lay-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ring1),var(--aqua));color:var(--onAccent);font-weight:800;font-size:14px;display:grid;place-items:center}
 .layout-sw.on{border-color:var(--aqua);box-shadow:0 0 0 1px var(--aqua),0 0 16px var(--glowSoft)}
+
+.lay-donut-wrap{position:relative;width:140px;height:140px;flex:none}
+.lay-donut{position:absolute;inset:0;width:auto;height:auto;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 19px),#000 calc(100% - 18px));mask:radial-gradient(farthest-side,transparent calc(100% - 19px),#000 calc(100% - 18px))}
+.lay-donut-in{position:absolute;inset:0;width:auto;height:auto;background:transparent}
+.lay-dr-wrap{position:relative;width:202px;height:202px;margin:16px auto 0}
+.lay-dr{position:absolute;border-radius:50%}
+.lay-dr.outer{inset:0;width:auto;height:auto;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 17px),#000 calc(100% - 16px));mask:radial-gradient(farthest-side,transparent calc(100% - 17px),#000 calc(100% - 16px))}
+.lay-dr.inner{inset:28px;width:auto;height:auto;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px));mask:radial-gradient(farthest-side,transparent calc(100% - 15px),#000 calc(100% - 14px))}
+.lay-dr.center{inset:0;width:auto;height:auto;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lay-glass{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tcard .ic{font-size:24px}
+.lay-tl-ic{font-size:19px}
+.catline .ic{font-size:22px}
 </style>
 </head>
 <body>
@@ -392,6 +405,18 @@ const PALETTE = ['#22D3EE','#2DD4BF','#34D399','#38BDF8','#5EEAD4','#67E8F9','#F
 
 const THEME_KEY = 'miz_theme';
 const THEMES = [
+ {id:'lay-wallet', name:'بنفسجي وردي', dark:true, bg:'#0B1026', bg2:'#141038', bg3:'#0B1026', ink:'#EDE9FE', body:'#C7CBFA', mut:'#A5B4FC', aqua:'#8B5CF6', teal:'#EC4899', green:'#34D399', blue:'#818CF8', rose:'#FB7185', rose2:'#E11D48', nav:'#0B1026', sheet:'#0F102E', input:'#141038', toast:'#101031', ring1:'#DB2777', ring2:'#7C3AED', ring3:'#4C1D95', onAccent:'#0B1026', amber:'#FCD34D'},
+ {id:'lay-giant', name:'أسود ليموني', dark:true, bg:'#0A0A0B', bg2:'#161616', bg3:'#0A0A0B', ink:'#FAFAFA', body:'#E4E4E7', mut:'#A1A1AA', aqua:'#A3E635', teal:'#84CC16', green:'#A3E635', blue:'#38BDF8', rose:'#FB7185', rose2:'#E11D48', nav:'#0A0A0B', sheet:'#0F0F10', input:'#161616', toast:'#111112', ring1:'#A3E635', ring2:'#65A30D', ring3:'#365314', onAccent:'#0A0A0B', amber:'#FCD34D'},
+ {id:'lay-gauge', name:'أخضر مائي غامق', dark:true, bg:'#04211D', bg2:'#06302A', bg3:'#04211D', ink:'#ECFDF5', body:'#A7F3D0', mut:'#6EE7B7', aqua:'#2DD4BF', teal:'#14B8A6', green:'#34D399', blue:'#38BDF8', rose:'#FB7185', rose2:'#E11D48', nav:'#04211D', sheet:'#052823', input:'#06302A', toast:'#052A25', ring1:'#2DD4BF', ring2:'#14B8A6', ring3:'#0F766E', onAccent:'#04211D', amber:'#FCD34D'},
+ {id:'lay-tiles', name:'كحلي ملون', dark:true, bg:'#0D1420', bg2:'#111C2E', bg3:'#0D1420', ink:'#E2E8F0', body:'#CBD5E1', mut:'#94A3B8', aqua:'#38BDF8', teal:'#818CF8', green:'#34D399', blue:'#60A5FA', rose:'#FB7185', rose2:'#E11D48', nav:'#0D1420', sheet:'#0F1826', input:'#111C2E', toast:'#0F1928', ring1:'#38BDF8', ring2:'#818CF8', ring3:'#1E3A8A', onAccent:'#0D1420', amber:'#FCD34D'},
+ {id:'lay-wavehero', name:'أرجواني موجي', dark:true, bg:'#150A2E', bg2:'#1E0B3D', bg3:'#150A2E', ink:'#FAE8FF', body:'#E9D5FF', mut:'#D8B4FE', aqua:'#E879F9', teal:'#F0ABFC', green:'#34D399', blue:'#A78BFA', rose:'#FB7185', rose2:'#E11D48', nav:'#150A2E', sheet:'#190A35', input:'#1E0B3D', toast:'#1A0B37', ring1:'#86198F', ring2:'#701A75', ring3:'#3B0764', onAccent:'#150A2E', amber:'#FCD34D'},
+ {id:'lay-donut', name:'زيتوني ليموني', dark:true, bg:'#141A0C', bg2:'#1B2410', bg3:'#141A0C', ink:'#F7FEE7', body:'#D9F99D', mut:'#BEF264', aqua:'#84CC16', teal:'#65A30D', green:'#A3E635', blue:'#38BDF8', rose:'#FB7185', rose2:'#E11D48', nav:'#141A0C', sheet:'#171E0E', input:'#1B2410', toast:'#18200E', ring1:'#84CC16', ring2:'#65A30D', ring3:'#3F6212', onAccent:'#141A0C', amber:'#FCD34D'},
+ {id:'lay-timeline', name:'رمادي سماوي', dark:true, bg:'#0F172A', bg2:'#16233D', bg3:'#0F172A', ink:'#F1F5F9', body:'#CBD5E1', mut:'#94A3B8', aqua:'#38BDF8', teal:'#7DD3FC', green:'#34D399', blue:'#60A5FA', rose:'#FB7185', rose2:'#E11D48', nav:'#0F172A', sheet:'#121C33', input:'#16233D', toast:'#131E35', ring1:'#38BDF8', ring2:'#2563EB', ring3:'#1E3A8A', onAccent:'#0F172A', amber:'#FCD34D'},
+ {id:'lay-glass', name:'وردي برتقالي', dark:true, bg:'#1B0F24', bg2:'#2A1230', bg3:'#1B0F24', ink:'#FFF7ED', body:'#FDE8D7', mut:'#FDBA74', aqua:'#FB923C', teal:'#F472B6', green:'#6EE7B7', blue:'#A78BFA', rose:'#FB7185', rose2:'#E11D48', nav:'#1B0F24', sheet:'#221029', input:'#2A1230', toast:'#24112B', ring1:'#DB2777', ring2:'#EC4899', ring3:'#F97316', onAccent:'#1B0F24', amber:'#FCD34D'},
+ {id:'lay-bars', name:'أزرق ليلي', dark:true, bg:'#050B18', bg2:'#081426', bg3:'#050B18', ink:'#EFF6FF', body:'#BFDBFE', mut:'#93C5FD', aqua:'#38BDF8', teal:'#22D3EE', green:'#34D399', blue:'#3B82F6', rose:'#FB7185', rose2:'#E11D48', nav:'#050B18', sheet:'#060F1E', input:'#081426', toast:'#071020', ring1:'#3B82F6', ring2:'#2563EB', ring3:'#1E40AF', onAccent:'#050B18', amber:'#FCD34D'},
+ {id:'lay-doublering', name:'زمردي ذهبي', dark:true, bg:'#03130C', bg2:'#052015', bg3:'#03130C', ink:'#ECFDF5', body:'#A7F3D0', mut:'#6EE7B7', aqua:'#10B981', teal:'#34D399', green:'#10B981', blue:'#38BDF8', rose:'#FB7185', rose2:'#E11D48', nav:'#03130C', sheet:'#041910', input:'#052015', toast:'#041B11', ring1:'#10B981', ring2:'#059669', ring3:'#064E3B', onAccent:'#03130C', amber:'#FCD34D'},
+ {id:'lay-progress', name:'برتقالي دافئ', dark:true, bg:'#1C0F0A', bg2:'#2A1608', bg3:'#1C0F0A', ink:'#FFF7ED', body:'#FED7AA', mut:'#FDBA74', aqua:'#FB923C', teal:'#F97316', green:'#84CC16', blue:'#F59E0B', rose:'#EF4444', rose2:'#E11D48', nav:'#1C0F0A', sheet:'#221209', input:'#2A1608', toast:'#241309', ring1:'#FB923C', ring2:'#F97316', ring3:'#9A3412', onAccent:'#1C0F0A', amber:'#FCD34D'},
+ {id:'lay-stacked', name:'لافندر بنفسجي', dark:true, bg:'#12101E', bg2:'#1A1730', bg3:'#12101E', ink:'#F5F3FF', body:'#DDD6FE', mut:'#C4B5FD', aqua:'#A78BFA', teal:'#C4B5FD', green:'#6EE7B7', blue:'#818CF8', rose:'#FB7185', rose2:'#E11D48', nav:'#12101E', sheet:'#161326', input:'#1A1730', toast:'#171429', ring1:'#A78BFA', ring2:'#7C3AED', ring3:'#312E81', onAccent:'#12101E', amber:'#FCD34D'},
  {id:'indigo', name:'نيلي ملكي', dark:true, bg:'#0B0A2A', bg2:'#1C1760', bg3:'#0B0A2A', ink:'#EEF0FF', body:'#C7CBFA', mut:'#8B90E8', aqua:'#818CF8', teal:'#C084FC', green:'#34D399', blue:'#60A5FA', rose:'#FB7185', rose2:'#E11D48', nav:'#0B0A2A', sheet:'#131042', input:'#1C1760', toast:'#15124A', ring1:'#818CF8', ring2:'#C084FC', ring3:'#F472B6', onAccent:'#0B0A2A', amber:'#FCD34D'},
  {id:'lime', name:'ليموني ليلي', dark:true, bg:'#0C1405', bg2:'#1C2E0A', bg3:'#0C1405', ink:'#F7FEE7', body:'#D9F99D', mut:'#A3C585', aqua:'#A3E635', teal:'#65A30D', green:'#A3E635', blue:'#38BDF8', rose:'#FB7185', rose2:'#E11D48', nav:'#0C1405', sheet:'#132007', input:'#1C2E0A', toast:'#162408', ring1:'#A3E635', ring2:'#4ADE80', ring3:'#FACC15', onAccent:'#0C1405', amber:'#FCD34D'},
  {id:'coral', name:'مرجاني عميق', dark:true, bg:'#1A0B0B', bg2:'#331414', bg3:'#1A0B0B', ink:'#FFF1F0', body:'#FECACA', mut:'#F0A3A3', aqua:'#FB7185', teal:'#F97316', green:'#4ADE80', blue:'#F472B6', rose:'#EF4444', rose2:'#E11D48', nav:'#1A0B0B', sheet:'#250F0F', input:'#331414', toast:'#291010', ring1:'#FB7185', ring2:'#F97316', ring3:'#FACC15', onAccent:'#1A0B0B', amber:'#FCD34D'},
@@ -413,8 +438,8 @@ const THEMES = [
  {id:'space', name:'أرجواني فضائي', dark:true, bg:'#0A0518', bg2:'#1C0F3D', bg3:'#0A0518', ink:'#F5F0FF', body:'#DDD0FA', mut:'#9D8AE0', aqua:'#8B5CF6', teal:'#E879F9', green:'#34D399', blue:'#6366F1', rose:'#F472B6', rose2:'#E11D48', nav:'#0A0518', sheet:'#120A29', input:'#1C0F3D', toast:'#150B2E', ring1:'#8B5CF6', ring2:'#E879F9', ring3:'#22D3EE', onAccent:'#0A0518', amber:'#FCD34D'},
  {id:'mono', name:'أبيض وأسود', dark:true, bg:'#000000', bg2:'#161616', bg3:'#000000', ink:'#FFFFFF', body:'#E5E5E5', mut:'#9CA3AF', aqua:'#FFFFFF', teal:'#D4D4D4', green:'#4ADE80', blue:'#E5E5E5', rose:'#F87171', rose2:'#E11D48', nav:'#000000', sheet:'#0A0A0A', input:'#161616', toast:'#0D0D0D', ring1:'#FFFFFF', ring2:'#A3A3A3', ring3:'#525252', onAccent:'#000000', amber:'#FCD34D'},
 ];
-let themeId = 'indigo';
-try { themeId = localStorage.getItem(THEME_KEY) || 'indigo'; } catch (e) {}
+let themeId = 'lay-wallet';
+try { themeId = localStorage.getItem(THEME_KEY) || 'lay-wallet'; } catch (e) {}
 function applyTheme(id){
   const t = THEMES.find(x => x.id === id) || THEMES[0];
   themeId = t.id;
@@ -497,12 +522,16 @@ const ICONS = {
   save: '<path d="M4 8h14a2 2 0 012 2v8H4zM4 8l2-3h9M16 14h.01"/>',
   dot: '<circle cx="12" cy="12" r="4"/>'
 };
-function iconFor(cat){
-  const m = [[/أكل|شرب|طعام/, 'food'], [/مواصلات|سيارة|بنزين/, 'car'], [/فواتير|فاتورة/, 'bill'],
-    [/ترفيه|لعب|خروج/, 'game'], [/دراسة|كتب|تعليم/, 'book'], [/ملابس|تسوق/, 'bag'],
-    [/صحة|دواء/, 'heart'], [/هدايا|هدية/, 'gift'], [/ادخار|توفير/, 'save']];
-  const k = (m.find(x => x[0].test(cat)) || [0, 'dot'])[1];
-  return '<svg viewBox="0 0 24 24">' + ICONS[k] + '</svg>';
+function iconFor(cat, note){
+  const s = (cat || '') + ' ' + (note || '');
+  const m = [[/كورة|ماتش|رياضة|جيم/, '⚽'], [/أكل|شرب|طعام|غدا|عشا|فطار/, '🍔'],
+    [/مواصلات|سيارة|بنزين|أوبر|تاكسي/, '🚌'], [/فواتير|فاتورة|كهربا|مية|نت/, '🧾'],
+    [/ترفيه|لعب|خروج|سينما/, '🎮'], [/دراسة|كتب|تعليم|كورس/, '📚'],
+    [/ملابس|تسوق|هدوم/, '👕'], [/صحة|دواء|دكتور/, '💊'],
+    [/هدايا|هدية|عيدية/, '🎁'], [/ادخار|توفير|تحويش/, '🐷'],
+    [/مصروف من الأهل|مرتب|شغل|دخل/, '💵']];
+  const hit = m.find(x => x[0].test(s));
+  return hit ? hit[1] : '📌';
 }
 function catColor(cat){
   const i = S.expCats.indexOf(cat);
@@ -555,19 +584,20 @@ function insightsCards(){
 /* ===== 12 switchable home layouts (شكل الواجهة) ===== */
 const LAYOUT_KEY = 'miz_layout';
 const LAYOUTS = [
-  {id:'wallet', name:'بطاقة المحفظة'}, {id:'giant', name:'الرقم العملاق'},
-  {id:'gauge', name:'نصف دايرة'}, {id:'tiles', name:'شبكة البلاطات'},
-  {id:'wavehero', name:'الموجة العريضة'}, {id:'donut', name:'الدونات الجانبية'},
-  {id:'timeline', name:'الخط الزمني'}, {id:'glass', name:'زجاجي عائم'},
-  {id:'bars', name:'أعمدة الأسبوع'}, {id:'doublering', name:'الدايرة المزدوجة'},
-  {id:'progress', name:'شريط التقدم'}, {id:'stacked', name:'البطاقات المتراكبة'}
+  {id:'wallet', theme:'lay-wallet', name:'بطاقة المحفظة'}, {id:'giant', theme:'lay-giant', name:'الرقم العملاق'},
+  {id:'gauge', theme:'lay-gauge', name:'نصف دايرة'}, {id:'tiles', theme:'lay-tiles', name:'شبكة البلاطات'},
+  {id:'wavehero', theme:'lay-wavehero', name:'الموجة العريضة'}, {id:'donut', theme:'lay-donut', name:'الدونات الجانبية'},
+  {id:'timeline', theme:'lay-timeline', name:'الخط الزمني'}, {id:'glass', theme:'lay-glass', name:'زجاجي عائم'},
+  {id:'bars', theme:'lay-bars', name:'أعمدة الأسبوع'}, {id:'doublering', theme:'lay-doublering', name:'الدايرة المزدوجة'},
+  {id:'progress', theme:'lay-progress', name:'شريط التقدم'}, {id:'stacked', theme:'lay-stacked', name:'البطاقات المتراكبة'}
 ];
 let layoutId = 'wallet';
 try { layoutId = localStorage.getItem(LAYOUT_KEY) || 'wallet'; } catch (e) {}
 function applyLayout(id){
-  if (!LAYOUTS.some(l => l.id === id)) id = 'wallet';
-  layoutId = id;
-  try { localStorage.setItem(LAYOUT_KEY, id); } catch (e) {}
+  const l = LAYOUTS.find(x => x.id === id) || LAYOUTS[0];
+  layoutId = l.id;
+  try { localStorage.setItem(LAYOUT_KEY, l.id); } catch (e) {}
+  if (l.theme) applyTheme(l.theme);
   render();
 }
 function renderLayouts(){
@@ -582,7 +612,7 @@ function homeData(){
   const days = [];
   for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
   const week = days.map(d => S.tx.filter(t => t.kind === 'exp' && t.date === dstr(d)).reduce((a, t) => a + t.amt, 0));
-  const latest = S.tx.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 6);
+  const latest = S.tx.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 5);
   const byCat = {};
   list.filter(t => t.kind === 'exp').forEach(t => { byCat[t.cat] = (byCat[t.cat] || 0) + t.amt; });
   const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 3);
@@ -595,12 +625,13 @@ const insightsSec = () => secHead('نبض الشهر') + '<div class="insights">
 const latestSec = D => secHead('أحدث المعاملات', '<button class="link" data-goto="list">عرض الكل</button>')
   + (D.latest.length ? D.latest.map(txCard).join('') : '<div class="empty">لسه مفيش معاملات. دوس «+» وسجل أول معاملة.</div>')
   + '<div id="goalHint"></div>';
-function weekWaveSvg(D){
+function weekWaveSvg(D, lineColor){
   const mx = Math.max(1, ...D.week);
   const pts = D.week.map((v, k) => [k * 50 + 10, 78 - v / mx * 56]);
   const line = wavePath(pts);
   const area = line + ' L310,92 L10,92 Z';
-  return '<svg viewBox="0 0 310 92"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + AQUA + '" stop-opacity=".45"/><stop offset="1" stop-color="' + AQUA + '" stop-opacity="0"/></linearGradient></defs><path d="' + area + '" fill="url(#wg)"/><path d="' + line + '" fill="none" stroke="' + TEAL + '" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ' + TEAL + 'B3)"/></svg>';
+  const lc = lineColor || TEAL, ac = lineColor || AQUA;
+  return '<svg viewBox="0 0 310 92"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + ac + '" stop-opacity=".45"/><stop offset="1" stop-color="' + ac + '" stop-opacity="0"/></linearGradient></defs><path d="' + area + '" fill="url(#wg)"/><path d="' + line + '" fill="none" stroke="' + lc + '" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ' + lc + 'B3)"/></svg>';
 }
 const weekWave = D => weekWaveSvg(D) + '<div class="wave-days">' + DAYS.map(d => '<span>' + d + '</span>').join('') + '</div>';
 function weekBars(D){
@@ -640,14 +671,14 @@ const LAYOUT_FN = {
     + insightsSec() + latestSec(D),
   wavehero: D => '<div class="lay-hero"><div class="lay-hero-in"><span>الرصيد الحالي</span><b>' + fmt(D.bal) + ' ج</b>'
     + '<div class="lay-hero-row"><span>الدخل <b>' + fmt(D.inc) + '</b></span><span>المصروفات <b>' + fmt(D.exp) + '</b></span></div></div>'
-    + weekWaveSvg(D) + '</div>'
+    + weekWaveSvg(D, '#FFFFFF') + '</div>'
     + weekHead(D) + weekBars(D) + insightsSec() + latestSec(D),
   donut: D => {
     const tot = D.inc + D.exp, p = tot ? Math.round(D.inc / tot * 100) : 50;
     const catBars = D.cats.map((c, i) => '<div class="lay-catbar"><div class="lay-catbar-top"><span>' + esc(c[0]) + '</span><span>' + fmt(c[1]) + ' ج</span></div>'
       + '<div class="bar"><i style="width:' + (D.cats[0][1] ? Math.round(c[1] / D.cats[0][1] * 100) : 0) + '%;background:' + PALETTE[i % PALETTE.length] + '"></i></div></div>').join('');
     return '<div class="lay-donut-row">'
-      + '<div class="lay-donut" style="background:conic-gradient(var(--aqua) 0 ' + p + '%,var(--amber) ' + p + '% 100%)"><div class="lay-donut-in"><span>الرصيد</span><b>' + fmt(D.bal) + '</b><span>ج.م</span></div></div>'
+      + '<div class="lay-donut-wrap"><div class="lay-donut" style="background:conic-gradient(var(--aqua) 0 ' + p + '%,var(--amber) ' + p + '% 100%)"></div><div class="lay-donut-in"><span>الرصيد</span><b>' + fmt(D.bal) + '</b><span>ج.م</span></div></div>'
       + '<div class="lay-donut-stats">'
       + '<div><small>● الدخل</small><b>' + fmt(D.inc) + ' ج</b></div>'
       + '<div><small>● المصروفات</small><b>' + fmt(D.exp) + ' ج</b></div>'
@@ -666,7 +697,7 @@ const LAYOUT_FN = {
     items.forEach((t, i) => {
       const dl = dayLabel(t.date);
       if (dl !== lastDay) { html += '<div class="lay-tl-day">' + (dl === 'اليوم' ? 'النهاردة' : dl === 'أمس' ? 'امبارح' : dl) + '</div>'; lastDay = dl; }
-      html += '<div class="lay-tl-item"><div class="lay-tl-rail"><span class="lay-tl-ic">' + iconFor(t.cat) + '</span>'
+      html += '<div class="lay-tl-item"><div class="lay-tl-rail"><span class="lay-tl-ic">' + iconFor(t.cat, t.note) + '</span>'
         + (i < items.length - 1 ? '<span class="lay-tl-line"></span>' : '') + '</div>'
         + '<div class="lay-tl-body"><div class="lay-tl-top"><b>' + esc(t.note || t.cat) + '</b><b class="' + (t.kind === 'inc' ? 'pos' : '') + '">' + (t.kind === 'inc' ? '+' : '-') + fmt2(t.amt) + '</b></div>'
         + '<small>' + esc(t.cat) + (t.time ? ' · ' + esc(t.time) : '') + '</small></div>'
@@ -686,10 +717,9 @@ const LAYOUT_FN = {
   doublering: D => {
     const fo = D.inc > 0 ? Math.max(0, Math.min(1, D.bal / D.inc)) : (D.exp > 0 ? 0 : 1);
     const fi = D.inc > 0 ? Math.min(1, D.exp / D.inc) : (D.exp > 0 ? 1 : 0);
-    return '<div class="lay-dr-wrap"><div class="lay-dr outer" style="background:conic-gradient(var(--aqua) 0 ' + Math.round(fo * 100) + '%,var(--track) ' + Math.round(fo * 100) + '% 100%)">'
-      + '<div class="lay-dr mid"><div class="lay-dr inner" style="background:conic-gradient(var(--amber) 0 ' + Math.round(fi * 100) + '%,var(--track) ' + Math.round(fi * 100) + '% 100%)">'
-      + '<div class="lay-dr center"><span>الرصيد</span><b>' + fmt(D.bal) + '</b><span>ج.م</span></div>'
-      + '</div></div></div></div>'
+    return '<div class="lay-dr-wrap"><div class="lay-dr outer" style="background:conic-gradient(var(--aqua) 0 ' + Math.round(fo * 100) + '%,var(--track) ' + Math.round(fo * 100) + '% 100%)"></div>'
+      + '<div class="lay-dr inner" style="background:conic-gradient(var(--amber) 0 ' + Math.round(fi * 100) + '%,var(--track) ' + Math.round(fi * 100) + '% 100%)"></div>'
+      + '<div class="lay-dr center"><span>الرصيد</span><b>' + fmt(D.bal) + '</b><span>ج.م</span></div></div>'
       + '<div class="lay-dr-legend"><span class="acc">● الدخل ' + fmt(D.inc) + '</span><span class="warn">● المصروفات ' + fmt(D.exp) + '</span></div>'
       + weekHead(D) + weekWave(D) + insightsSec() + latestSec(D);
   },
@@ -713,7 +743,7 @@ function renderHome(){
 function txCard(t){
   const sub = esc(t.cat) + ' · ' + dayLabel(t.date) + (t.time ? ' · ' + esc(t.time) : '');
   const label = t.note ? esc(t.note) : esc(t.cat);
-  return '<div class="tcard"><span class="ic">' + iconFor(t.cat) + '</span>'
+  return '<div class="tcard"><span class="ic">' + iconFor(t.cat, t.note) + '</span>'
     + '<div class="tx"><div>' + label + '</div><small>' + sub + '</small></div>'
     + '<div class="am ' + (t.kind === 'inc' ? 'in' : '') + '">' + (t.kind === 'inc' ? '+' : '-') + fmt2(t.amt) + '</div>'
     + '<button class="del" data-del="' + t.id + '" aria-label="حذف">🗑</button></div>';
@@ -944,6 +974,13 @@ $('wipeBtn').onclick = () => {
 };
 
 applyTheme(themeId);
+try {
+  if (!localStorage.getItem('miz_layout_v2')) {
+    localStorage.setItem('miz_layout_v2', '1');
+    const l0 = LAYOUTS.find(x => x.id === layoutId);
+    if (l0 && l0.theme) applyTheme(l0.theme);
+  }
+} catch (e) {}
 render();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
