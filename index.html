@@ -158,6 +158,13 @@ nav button.add svg{width:28px;height:28px;margin:0 auto}
 .theme-sw{position:relative;aspect-ratio:1;border-radius:16px;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;font:inherit}
 .theme-sw span{position:absolute;right:0;left:0;bottom:0;background:rgba(0,0,0,.45);color:#fff;font-size:10px;font-weight:700;padding:4px 2px;text-align:center}
 .theme-sw.on{border-color:var(--aqua);box-shadow:0 0 0 2px var(--aqua)}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.icard{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.icard small{color:var(--mut);font-size:12px;display:block}
+.icard b{display:block;font-size:20px;color:var(--ink);margin-top:5px}
+.icard .sub{font-size:12px;color:var(--mut);margin-top:2px}
+.icard b.good{color:var(--green)}
+.icard b.bad{color:var(--rose)}
 </style>
 </head>
 <body>
@@ -177,6 +184,11 @@ nav button.add svg{width:28px;height:28px;margin:0 auto}
   <div class="sec-head"><h2 class="sec">مصروفات الأسبوع</h2><span class="total" id="weekTotal"></span></div>
   <div id="weekChart"></div>
   <div class="wave-days"><span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span></div>
+ </section>
+
+ <section id="view-home4">
+  <div class="sec-head"><h2 class="sec">نبض الشهر</h2></div>
+  <div class="insights" id="insightsGrid"></div>
  </section>
 
  <section id="view-home3">
@@ -439,9 +451,29 @@ function render(){
   // latest as rounded cards
   const last = S.tx.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 6);
   $('latestList').innerHTML = last.length ? last.map(txCard).join('') : '<div class="empty">لسه مفيش معاملات. دوس «+» وسجل أول معاملة.</div>';
-  renderTxList(); renderTrend(); renderCats(); renderGoal(); renderSettings(); renderAddChips();
+  renderInsights(); renderTxList(); renderTrend(); renderCats(); renderGoal(); renderSettings(); renderAddChips();
 }
 
+function renderInsights(){
+  const list = monthTx(cur);
+  const exp = list.filter(t => t.kind === 'exp');
+  const expSum = exp.reduce((a, t) => a + t.amt, 0);
+  const now = new Date();
+  const isCurMonth = cur.getFullYear() === now.getFullYear() && cur.getMonth() === now.getMonth();
+  const daysInMonth = new Date(cur.getFullYear(), cur.getMonth() + 1, 0).getDate();
+  const elapsed = isCurMonth ? now.getDate() : daysInMonth;
+  const avg = elapsed ? expSum / elapsed : 0;
+  const big = exp.slice().sort((a, b) => b.amt - a.amt)[0];
+  const prev = new Date(cur.getFullYear(), cur.getMonth() - 1, 1);
+  const prevSum = monthTx(prev).filter(t => t.kind === 'exp').reduce((a, t) => a + t.amt, 0);
+  let cmp, cmpCls = '';
+  if (!prevSum) cmp = '—';
+  else { const pct = Math.round((expSum - prevSum) / prevSum * 100); cmp = (pct > 0 ? '▲ ' : '▼ ') + Math.abs(pct) + '%'; cmpCls = pct > 0 ? 'bad' : 'good'; }
+  $('insightsGrid').innerHTML =
+    '<div class="icard"><small>متوسط مصروف اليوم</small><b>' + fmt(avg) + ' ج</b><div class="sub">على ' + elapsed + ' يوم</div></div>'
+    + '<div class="icard"><small>أكبر مصروف الشهر</small><b>' + (big ? fmt(big.amt) + ' ج' : '—') + '</b><div class="sub">' + (big ? esc(big.note || big.cat) : 'لسه مفيش مصروفات') + '</div></div>'
+    + '<div class="icard" style="grid-column:span 2"><small>مقارنة بالشهر اللي فات</small><b class="' + cmpCls + '">' + cmp + '</b><div class="sub">' + (prevSum ? 'الشهر اللي فات ' + fmt(prevSum) + ' ج' : 'مفيش بيانات قبل كده') + '</div></div>';
+}
 function txCard(t){
   const sub = esc(t.cat) + ' · ' + dayLabel(t.date) + (t.time ? ' · ' + esc(t.time) : '');
   const label = t.note ? esc(t.note) : esc(t.cat);
@@ -532,7 +564,7 @@ function renderAddChips(){
 
 function showView(v){
   closeSheet();
-  ['home','home2','home3','goal','list','reports','settings'].forEach(k => $('view-' + k).classList.toggle('hide', !(v === 'home' ? (k === 'home' || k === 'home2' || k === 'home3') : k === v)));
+  ['home','home2','home3','home4','goal','list','reports','settings'].forEach(k => $('view-' + k).classList.toggle('hide', !(v === 'home' ? (k === 'home' || k === 'home2' || k === 'home3' || k === 'home4') : k === v)));
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
   window.scrollTo(0, 0);
 }
