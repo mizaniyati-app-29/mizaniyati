@@ -1,5 +1,5 @@
 // ميزانيتي — service worker: يشغّل التطبيق من غير نت بعد أول مرة يتفتح فيها أونلاين
-var CACHE = 'mizaniati-v1';
+var CACHE = 'mizaniati-v2';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
